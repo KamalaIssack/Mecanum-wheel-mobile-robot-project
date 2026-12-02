@@ -204,7 +204,7 @@ Two tracks can proceed largely in parallel — firmware software work doesn't ne
         Front
    FL ──────── FR
     |           |
-    |  lx   lx  |
+    |  ly   ly  |
     |           |
    RL ──────── RR
         Rear
