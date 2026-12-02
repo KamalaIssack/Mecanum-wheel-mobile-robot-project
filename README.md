@@ -310,6 +310,8 @@ flowchart LR
 
 The mecanum wheel configuration allows for omnidirectional movement through independent control of each wheel's velocity.
 
+For the full derivation, from roller geometry through inverse and forward kinematics to odometry, with worked examples for this robot and a map from each equation to the code, see the [mecanum kinematics guide](docs/user-guide/mecanum-kinematics.md).
+
 | Movement      | FL  | FR  | RL  | RR  |
 |---------------|-----|-----|-----|-----|
 | Forward       | +   | +   | +   | +   |
