@@ -383,7 +383,7 @@ Only FR exceeds 12.58 rad/s. Assume FR holds at 12.5786 rad/s while the others r
 | FR clipped | 0.4519 | 0.1519 | 0.2594 | 18.58 deg | 0.4767 |
 | All four scaled | 0.3797 | 0.1519 | 0.3797 | 21.80 deg | 0.4090 |
 
-Here "heading of travel" is $`\operatorname{atan2}(v_y, v_x)`$ in the body frame. Clipping one wheel swings the direction of travel by 3.22 degrees and nearly halves the turn rate (48.1% lower). The residual is $`e = -3.98`$ rad/s, so on the floor the mismatch must be absorbed by slip, and the real motion is not guaranteed to match this least-squares estimate.
+Here "heading of travel" is $`\mathrm{atan2}(v_y, v_x)`$ in the body frame. Clipping one wheel swings the direction of travel by 3.22 degrees and nearly halves the turn rate (48.1% lower). The residual is $`e = -3.98`$ rad/s, so on the floor the mismatch must be absorbed by slip, and the real motion is not guaranteed to match this least-squares estimate.
 
 **The direction-preserving alternative (not implemented).** Divide all four wheels by the same factor $`k = \omega_{\max} / \max_i |\omega_i| = 12.5786 / 16.5631 = 0.7594`$. Because the kinematics is linear, $`J(k\boldsymbol{\xi}) = k\,J\boldsymbol{\xi}`$: every component of the twist shrinks by the same 0.7594, so the robot follows the commanded path more slowly. The last row of the table shows this. This scaling is **not implemented** in this repository. Using it would also require the Pi to know the real 12.58 rad/s limit rather than 41.9.
 
