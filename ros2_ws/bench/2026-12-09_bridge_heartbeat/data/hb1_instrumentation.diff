@@ -1,0 +1,164 @@
+diff --git a/ros2_ws/src/mecanum_control/mecanum_control/nucleo_bridge.py b/ros2_ws/src/mecanum_control/mecanum_control/nucleo_bridge.py
+index 8bd8cab..fdf1898 100644
+--- a/ros2_ws/src/mecanum_control/mecanum_control/nucleo_bridge.py
++++ b/ros2_ws/src/mecanum_control/mecanum_control/nucleo_bridge.py
+@@ -16,8 +16,14 @@ S lines is published on /nucleo_status.
+ 
+ Start-up: newline, E,0, then K and I, each confirmed by its reply, then E,1.
+ The node refuses to arm if any reply is missing. Exit: C,0,0,0,0 then E,0.
++
++HB1 TEACHING VERSION WITH TEMPORARY INSTRUMENTATION. Never committed.
++Every added line is marked HB1. It times the calls that could freeze the
++bridge's single thread and logs a warning, starting with 'HB1', only when
++one is slow. Behaviour is otherwise unchanged.
+ """
+ 
++import gc  # HB1: to time Python's garbage collector
+ import math
+ import time
+ 
+@@ -47,6 +53,31 @@ WHEEL_JOINTS = (
+ # or the USB link did. Pi arrival time would add link jitter instead.
+ FIRMWARE_TICK = 0.02  # s
+ 
++# HB1: thresholds. A healthy write or publish takes well under 1 ms, so
++# 50 ms cannot fire on normal jitter, yet is far below the 300 ms watchdog.
++SLOW_CALL = 0.050  # s
++# HB1: heartbeats are 100 ms apart. 150 ms means one arrived at least 50 ms
++# late: a near-miss with the same cause as a trip, but without the trip.
++LATE_HEARTBEAT = 0.150  # s
++
++
++# HB1: Python pauses every thread now and then to free unused memory (garbage
++# collection). gc.callbacks lets us time each pause: Python calls this
++# function with phase 'start' before a collection and 'stop' after it.
++_gc_started = [None]
++
++
++def gc_watch(phase, info):
++    """HB1: warn if one garbage collection took longer than SLOW_CALL."""
++    if phase == 'start':
++        _gc_started[0] = time.monotonic()
++    elif _gc_started[0] is not None:
++        dt = time.monotonic() - _gc_started[0]
++        if dt > SLOW_CALL:
++            # Logger by name: this function is not part of the node.
++            rclpy.logging.get_logger('nucleo_bridge').warning(
++                'HB1 slow garbage collection: %.0f ms' % (dt * 1000))
++
+ 
+ class BridgeError(RuntimeError):
+     """A failure that ends the bridge with one readable message."""
+@@ -157,6 +188,9 @@ class NucleoBridge(Node):
+ 
+         self.set_state('ARMED')
+         self.last_ack_time = time.monotonic()
++        # HB1: the first heartbeat interval is measured from arming, so a
++        # stall right after E,1 (trip A's suspected shape) is caught too.
++        self.last_beat = time.monotonic()
+         self.ack_warned = False
+ 
+         self.pub = self.create_publisher(WheelSpeeds, 'wheel_speeds', 10)
+@@ -170,13 +204,29 @@ class NucleoBridge(Node):
+         self.send_timer = self.create_timer(self.period, self.send_heartbeat)
+ 
+         self.get_logger().info('nucleo_bridge armed on %s' % port)
++        self.get_logger().info('HB1 instrumentation active')  # HB1
++
++    # ----- HB1 timing helper ------------------------------------------------
++
++    def timed(self, label, fn, *args):
++        """HB1: run fn(*args) and warn if it took longer than SLOW_CALL."""
++        # time.monotonic() only ever moves forward at a steady rate, whatever
++        # happens to the wall clock, so a duration measured with it is real.
++        t0 = time.monotonic()
++        result = fn(*args)
++        dt = time.monotonic() - t0
++        if dt > SLOW_CALL:
++            self.get_logger().warning('HB1 slow %s: %.0f ms' % (label, dt * 1000))
++        return result
+ 
+     # ----- serial helpers -------------------------------------------------
+ 
+     def write_line(self, text):
+         """Send one line, turning a dead port into a BridgeError."""
+         try:
+-            self.ser.write((text + '\n').encode('ascii'))
++            # HB1: same write as before, now timed (candidate 1).
++            self.timed('write %s' % text.split(',')[0],
++                       self.ser.write, (text + '\n').encode('ascii'))
+         except OSError as err:
+             raise BridgeError('serial link lost (%s): is the USB cable connected?' % err)
+ 
+@@ -249,7 +299,8 @@ class NucleoBridge(Node):
+         if state == self.state:
+             return
+         self.state = state
+-        self.status_pub.publish(String(data=state))
++        # HB1: same publish as before, now timed (candidate 2).
++        self.timed('publish /nucleo_status', self.status_pub.publish, String(data=state))
+ 
+     # ----- ROS callbacks ----------------------------------------------------
+ 
+@@ -262,6 +313,12 @@ class NucleoBridge(Node):
+     def send_heartbeat(self):
+         """Send one ramped C line, and warn if the board has stopped answering."""
+         now = time.monotonic()
++        # HB1: the symptom itself. Normally exactly one heartbeat period.
++        interval = now - self.last_beat
++        if interval > LATE_HEARTBEAT:
++            self.get_logger().warning(
++                'HB1 late heartbeat: %.0f ms since the previous one' % (interval * 1000))
++        self.last_beat = now
+         goal = fresh_goal(self.target, self.target_time, now, self.cmd_timeout)
+         self.sent = ramp_toward(self.sent, goal, self.max_step, self.max_speed)
+         self.write_line('C,%.3f,%.3f,%.3f,%.3f' % tuple(self.sent))
+@@ -277,13 +334,21 @@ class NucleoBridge(Node):
+ 
+     def read_serial(self):
+         """Route each complete line from the board to its handler."""
+-        for line in self.read_lines():
++        t0 = time.monotonic()  # HB1
++        lines = self.read_lines()
++        for line in lines:
+             if line.startswith('V,'):
+                 self.publish_measured(line)
+             elif line.startswith('A,'):
+                 self.note_ack(line)
+             elif line.startswith('S,'):
+                 self.on_status(line)
++        # HB1: the whole callback. After a stall, the number of lines handled
++        # in one go shows how much had piled up in the serial buffer.
++        dt = time.monotonic() - t0
++        if dt > SLOW_CALL:
++            self.get_logger().warning(
++                'HB1 slow read_serial: %.0f ms, %d lines' % (dt * 1000, len(lines)))
+ 
+     def publish_measured(self, line):
+         """Publish one V line on /wheel_speeds and on /joint_states."""
+@@ -292,7 +357,7 @@ class NucleoBridge(Node):
+             return  # garbled; the next line arrives in 20 ms
+         out = WheelSpeeds()
+         out.front_left, out.front_right, out.rear_left, out.rear_right = values
+-        self.pub.publish(out)
++        self.timed('publish /wheel_speeds', self.pub.publish, out)  # HB1: timed
+ 
+         self.angles = integrate_angles(self.angles, values, FIRMWARE_TICK)
+         js = JointState()
+@@ -301,7 +366,7 @@ class NucleoBridge(Node):
+         js.name = list(WHEEL_JOINTS)
+         js.position = list(self.angles)
+         js.velocity = list(values)
+-        self.joint_pub.publish(js)
++        self.timed('publish /joint_states', self.joint_pub.publish, js)  # HB1: timed
+ 
+     def note_ack(self, line):
+         """Restart the ack clock on a velocity ack."""
+@@ -331,6 +396,7 @@ class NucleoBridge(Node):
+ def main(args=None):
+     """Run the bridge; return 0 on a normal stop, 1 on a bridge failure."""
+     rclpy.init(args=args)
++    gc.callbacks.append(gc_watch)  # HB1: time every garbage collection
+     node = None
+     exit_code = 0
+     try:

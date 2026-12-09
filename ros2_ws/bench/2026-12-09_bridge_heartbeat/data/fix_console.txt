@@ -1,0 +1,852 @@
+=== run 1 17:49:38 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-49-39-253325-mecanum-pi-14902
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [14906]
+[INFO] [nucleo_bridge-2]: process started with pid [14907]
+[INFO] [mecanum_odometry-3]: process started with pid [14908]
+[INFO] [robot_state_publisher-4]: process started with pid [14909]
+[INFO] [foxglove_bridge-5]: process started with pid [14910]
+[robot_state_publisher-4] [WARN] [1796827779.758401228] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827779.758939135] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827779.808792402] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:49:39Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827779.812068144] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827779.814554960] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827779.815328294] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827780.344349848] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827780.344600533] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827780.344628885] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827780.344843922] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827780.432726135] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827780.655407825] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827780.729086845] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827780.892525505] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827780.892857579] [foxglove_bridge]: Advertising new channel 9 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827784.252858881] [foxglove_bridge]: Advertising new channel 10 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827784.252944103] [foxglove_bridge]: Advertising new channel 11 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827784.252971121] [foxglove_bridge]: Advertising new channel 12 for topic "/wheel_speeds"
+[nucleo_bridge-2] [INFO] [1796827785.717301949] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[foxglove_bridge-5] [INFO] [1796827793.846450370] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1796827793.846737315] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827793.850151094] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:49:53Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:49:53Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827793.851787354] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 14909]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 14910]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 14906]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 14908]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 14907]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 2 17:49:57 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-49-57-755632-mecanum-pi-15135
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [15139]
+[INFO] [nucleo_bridge-2]: process started with pid [15140]
+[INFO] [mecanum_odometry-3]: process started with pid [15141]
+[INFO] [robot_state_publisher-4]: process started with pid [15142]
+[INFO] [foxglove_bridge-5]: process started with pid [15143]
+[robot_state_publisher-4] [WARN] [1796827798.233425862] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827798.233868399] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827798.290517303] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:49:58Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827798.293429008] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827798.296767955] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827798.297484640] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827798.832820326] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827798.833335289] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827798.833467975] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827798.833810864] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827798.901486385] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827799.136992043] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827799.189297185] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827799.376766000] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827799.377112204] [foxglove_bridge]: Advertising new channel 9 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827802.731206880] [foxglove_bridge]: Advertising new channel 10 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827802.731291547] [foxglove_bridge]: Advertising new channel 11 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827802.731322324] [foxglove_bridge]: Advertising new channel 12 for topic "/wheel_speeds"
+[nucleo_bridge-2] [INFO] [1796827804.177923555] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796827812.348386273] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827812.349310885] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [ERROR] [1796827812.349899200] [foxglove_bridge]: Exception thrown in rosgraphPollThread: failed to get topic names and types: rcl node's context is invalid, at ./src/rcl/node.c:404
+[foxglove_bridge-5] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[foxglove_bridge-5] [INFO] [1796827812.351620405] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:50:12Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:50:12Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827812.352132720] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 15142]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 15143]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 15139]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 15141]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 15140]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 3 17:50:15 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-50-16-263624-mecanum-pi-15368
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [15380]
+[INFO] [nucleo_bridge-2]: process started with pid [15381]
+[INFO] [mecanum_odometry-3]: process started with pid [15382]
+[INFO] [robot_state_publisher-4]: process started with pid [15383]
+[INFO] [foxglove_bridge-5]: process started with pid [15384]
+[robot_state_publisher-4] [WARN] [1796827816.709065652] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827816.709392078] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827816.803557325] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:50:16Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827816.808111494] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827816.810225773] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827816.810893607] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827817.343413735] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827817.343665531] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827817.343698605] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827817.343919087] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827817.414896245] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827817.664178168] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827817.703280582] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827817.891504688] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827817.892845207] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827817.892910707] [foxglove_bridge]: Advertising new channel 10 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796827817.893178244] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827820.897234259] [foxglove_bridge]: Advertising new channel 12 for topic "/nucleo_status"
+[nucleo_bridge-2] [INFO] [1796827822.702797845] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796827830.852865025] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827830.854547101] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827830.855483842] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 15383]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 15380]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 15382]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 15381]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+[foxglove_bridge-5] [2026-12-09T14:50:31Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:50:31Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827831.355206176] [foxglove_bridge]: Shutdown complete
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 15384]
+=== run 4 17:50:34 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-50-35-008659-mecanum-pi-15578
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [15582]
+[INFO] [nucleo_bridge-2]: process started with pid [15583]
+[INFO] [mecanum_odometry-3]: process started with pid [15584]
+[INFO] [robot_state_publisher-4]: process started with pid [15585]
+[INFO] [foxglove_bridge-5]: process started with pid [15586]
+[robot_state_publisher-4] [WARN] [1796827835.520946869] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827835.521191480] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827835.566021661] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:50:35Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827835.568724403] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827835.571641054] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827835.572280572] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827836.098438711] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827836.098780341] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827836.098839100] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827836.099128767] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827836.185387348] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827836.397443631] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827836.444175202] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827836.632569894] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827836.633948395] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827836.634017858] [foxglove_bridge]: Advertising new channel 10 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796827836.634289821] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827839.665173327] [foxglove_bridge]: Advertising new channel 12 for topic "/nucleo_status"
+[nucleo_bridge-2] [INFO] [1796827841.433957798] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796827849.599310212] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827849.599330157] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827849.602296455] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:50:49Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:50:49Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827849.602633215] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 15585]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 15586]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 15582]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 15584]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 15583]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 5 17:50:53 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-50-53-519961-mecanum-pi-15819
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [15823]
+[INFO] [nucleo_bridge-2]: process started with pid [15824]
+[INFO] [mecanum_odometry-3]: process started with pid [15825]
+[INFO] [robot_state_publisher-4]: process started with pid [15826]
+[INFO] [foxglove_bridge-5]: process started with pid [15827]
+[robot_state_publisher-4] [WARN] [1796827853.928645046] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827853.928946102] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827853.994042134] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:50:53Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827853.997318822] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827854.000373639] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827854.001478640] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827854.544654195] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827854.545052048] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827854.545114418] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827854.545402289] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827854.686277806] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827854.874021324] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827854.949942050] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827858.003247666] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827858.004591426] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827858.004640908] [foxglove_bridge]: Advertising new channel 10 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827858.004667611] [foxglove_bridge]: Advertising new channel 11 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796827858.004925519] [foxglove_bridge]: Advertising new channel 12 for topic "/cmd_vel"
+[nucleo_bridge-2] [INFO] [1796827859.938761951] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796827868.110526977] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827868.113025571] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [ERROR] [1796827868.116006944] [foxglove_bridge]: Exception thrown in rosgraphPollThread: failed to get topic names and types: rcl node's context is invalid, at ./src/rcl/node.c:404
+[foxglove_bridge-5] [INFO] [1796827868.116090056] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:51:08Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:51:08Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827868.116751482] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 15826]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 15827]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 15823]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 15825]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 15824]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 6 17:51:11 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-51-12-019895-mecanum-pi-16019
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [16023]
+[INFO] [nucleo_bridge-2]: process started with pid [16024]
+[INFO] [mecanum_odometry-3]: process started with pid [16025]
+[INFO] [robot_state_publisher-4]: process started with pid [16026]
+[INFO] [foxglove_bridge-5]: process started with pid [16027]
+[robot_state_publisher-4] [WARN] [1796827872.492657504] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827872.493299782] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827872.572918646] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:51:12Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827872.575794481] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827872.579229484] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827872.579794300] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827873.111365655] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827873.111810062] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827873.111878192] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827873.112192470] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827873.190504703] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827873.390447261] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827873.461459543] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827873.650578295] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827873.650939870] [foxglove_bridge]: Advertising new channel 9 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827876.164542578] [foxglove_bridge]: Advertising new channel 10 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827877.011150264] [foxglove_bridge]: Advertising new channel 11 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827877.011249930] [foxglove_bridge]: Advertising new channel 12 for topic "/wheel_speeds"
+[nucleo_bridge-2] [INFO] [1796827878.450459147] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796827886.611925289] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827886.612343752] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827886.615127607] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:51:26Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:51:26Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827886.616193552] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 16026]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 16027]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 16023]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 16024]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 16025]
+=== run 7 17:51:30 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-51-30-528796-mecanum-pi-16250
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [16262]
+[INFO] [nucleo_bridge-2]: process started with pid [16263]
+[INFO] [mecanum_odometry-3]: process started with pid [16264]
+[INFO] [robot_state_publisher-4]: process started with pid [16265]
+[INFO] [foxglove_bridge-5]: process started with pid [16266]
+[robot_state_publisher-4] [WARN] [1796827890.959524834] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827890.960698575] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827891.045694152] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:51:31Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827891.050059174] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827891.054155345] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827891.055033920] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827891.585437601] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827891.587826696] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827891.587928325] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827891.588279974] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827891.699069111] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827891.940936977] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827891.972578579] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827892.143408659] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827892.144642068] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827892.144691809] [foxglove_bridge]: Advertising new channel 10 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827892.144720346] [foxglove_bridge]: Advertising new channel 11 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796827892.144955179] [foxglove_bridge]: Advertising new channel 12 for topic "/cmd_vel"
+[nucleo_bridge-2] [INFO] [1796827896.960678838] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[foxglove_bridge-5] [INFO] [1796827905.115424156] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1796827905.115703230] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827905.118648510] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:51:45Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:51:45Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827905.121415939] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 16265]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 16266]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 16262]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 16264]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 16263]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 8 17:51:48 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-51-49-032790-mecanum-pi-16458
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [16462]
+[INFO] [nucleo_bridge-2]: process started with pid [16463]
+[INFO] [mecanum_odometry-3]: process started with pid [16464]
+[INFO] [robot_state_publisher-4]: process started with pid [16465]
+[INFO] [foxglove_bridge-5]: process started with pid [16466]
+[robot_state_publisher-4] [WARN] [1796827909.527347744] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827909.527755874] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827909.568183228] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:51:49Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827909.573078510] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827909.578018219] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827909.578686905] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827910.103707684] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827910.104204480] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827910.104280814] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827910.104589073] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827910.201352703] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827910.402777655] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827910.471385054] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827910.643910127] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827910.644336812] [foxglove_bridge]: Advertising new channel 9 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827913.667935629] [foxglove_bridge]: Advertising new channel 10 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827913.668022647] [foxglove_bridge]: Advertising new channel 11 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827913.668051221] [foxglove_bridge]: Advertising new channel 12 for topic "/wheel_speeds"
+[nucleo_bridge-2] [INFO] [1796827915.460660218] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[foxglove_bridge-5] [INFO] [1796827923.624616006] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827923.625314544] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[foxglove_bridge-5] [2026-12-09T14:52:03Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:52:03Z INFO  foxglove::websocket::server] Shutdown complete
+[robot_state_publisher-4] [INFO] [1796827923.624902210] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827923.625660433] [foxglove_bridge]: Shutdown complete
+[foxglove_bridge-5] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 16465]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 16466]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 16462]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 16464]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 16463]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 9 17:52:07 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-52-07-545097-mecanum-pi-16688
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [16700]
+[INFO] [nucleo_bridge-2]: process started with pid [16701]
+[INFO] [mecanum_odometry-3]: process started with pid [16702]
+[INFO] [robot_state_publisher-4]: process started with pid [16703]
+[INFO] [foxglove_bridge-5]: process started with pid [16704]
+[robot_state_publisher-4] [WARN] [1796827928.040762373] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827928.042035708] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827928.086701253] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:52:08Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827928.090498183] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827928.098181264] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827928.098910117] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827928.624746129] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827928.625147889] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827928.625228981] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827928.625564186] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827928.738310614] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827928.911832160] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827928.996773579] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827929.182574193] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827929.182896767] [foxglove_bridge]: Advertising new channel 9 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827932.187857374] [foxglove_bridge]: Advertising new channel 10 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827932.187986911] [foxglove_bridge]: Advertising new channel 11 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827932.188028189] [foxglove_bridge]: Advertising new channel 12 for topic "/wheel_speeds"
+[nucleo_bridge-2] [INFO] [1796827933.986059433] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796827942.131109575] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827942.131519446] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827942.133052022] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:52:22Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:52:22Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827942.134706709] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 16703]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 16704]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 16700]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 16702]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 16701]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 10 17:52:25 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-52-26-045402-mecanum-pi-16897
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [16901]
+[INFO] [nucleo_bridge-2]: process started with pid [16902]
+[INFO] [mecanum_odometry-3]: process started with pid [16903]
+[INFO] [robot_state_publisher-4]: process started with pid [16904]
+[INFO] [foxglove_bridge-5]: process started with pid [16905]
+[robot_state_publisher-4] [WARN] [1796827946.526788131] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827946.527283002] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827946.599898597] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:52:26Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827946.604821195] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827946.609948886] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827946.610579757] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827947.136759833] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827947.137091593] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827947.137143315] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827947.137428852] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827947.216046195] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827947.423519712] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827947.505177706] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827947.673736959] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827947.673834015] [foxglove_bridge]: Advertising new channel 9 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827947.673867144] [foxglove_bridge]: Advertising new channel 10 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796827947.674233848] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827950.697198813] [foxglove_bridge]: Advertising new channel 12 for topic "/odom"
+[nucleo_bridge-2] [INFO] [1796827952.494452742] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[foxglove_bridge-5] [INFO] [1796827960.633943678] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1796827960.633976548] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827960.639377980] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:52:40Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:52:40Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827960.642692651] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 16904]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 16905]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 16901]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 16903]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 16902]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 11 17:52:44 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-52-44-549291-mecanum-pi-17127
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [17139]
+[INFO] [nucleo_bridge-2]: process started with pid [17140]
+[INFO] [mecanum_odometry-3]: process started with pid [17141]
+[INFO] [robot_state_publisher-4]: process started with pid [17142]
+[INFO] [foxglove_bridge-5]: process started with pid [17143]
+[robot_state_publisher-4] [WARN] [1796827964.941257892] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827964.941576059] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827965.063432713] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:52:45Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827965.067886625] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827965.072985168] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827965.073668724] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827965.124697021] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827965.125053800] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827965.125113800] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827965.125638504] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827965.731686121] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827965.928553525] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827966.050156827] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827966.212386952] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827966.212721841] [foxglove_bridge]: Advertising new channel 9 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827969.160056945] [foxglove_bridge]: Advertising new channel 10 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796827969.160154593] [foxglove_bridge]: Advertising new channel 11 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827969.160196519] [foxglove_bridge]: Advertising new channel 12 for topic "/wheel_speeds"
+[nucleo_bridge-2] [INFO] [1796827971.038991517] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[foxglove_bridge-5] [INFO] [1796827979.137423656] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1796827979.137486767] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827979.140853122] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:52:59Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:52:59Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827979.142627587] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 17142]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 17143]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 17139]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 17141]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 17140]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 12 17:53:02 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-53-03-049729-mecanum-pi-17335
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [17339]
+[INFO] [nucleo_bridge-2]: process started with pid [17340]
+[INFO] [mecanum_odometry-3]: process started with pid [17341]
+[INFO] [robot_state_publisher-4]: process started with pid [17342]
+[INFO] [foxglove_bridge-5]: process started with pid [17343]
+[robot_state_publisher-4] [WARN] [1796827983.483366955] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796827983.485087383] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796827983.570973390] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:53:03Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796827983.574565561] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796827983.578232509] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796827983.578953214] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796827984.105770546] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796827984.106147454] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796827984.106247991] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796827984.106560787] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796827984.196387410] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796827984.412299401] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796827984.534667062] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796827984.641262074] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796827984.641363722] [foxglove_bridge]: Advertising new channel 9 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796827984.641395982] [foxglove_bridge]: Advertising new channel 10 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796827984.641730575] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796827987.661342977] [foxglove_bridge]: Advertising new channel 12 for topic "/odom"
+[nucleo_bridge-2] [INFO] [1796827989.523349526] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796827997.638492102] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827997.638492972] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796827997.641086697] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:53:17Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:53:17Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796827997.643861386] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 17342]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 17343]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 17339]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 17341]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 17340]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 13 17:53:21 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-53-21-559258-mecanum-pi-17565
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [17577]
+[INFO] [nucleo_bridge-2]: process started with pid [17578]
+[INFO] [mecanum_odometry-3]: process started with pid [17579]
+[INFO] [robot_state_publisher-4]: process started with pid [17580]
+[INFO] [foxglove_bridge-5]: process started with pid [17581]
+[robot_state_publisher-4] [WARN] [1796828001.983354527] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796828001.984498251] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796828002.083484111] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:53:22Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796828002.086499911] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796828002.090152174] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796828002.090909527] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796828002.618336921] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796828002.618581570] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796828002.618605737] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796828002.618823996] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796828002.691860492] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796828002.938783030] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796828003.020937832] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796828003.150027896] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796828003.151253175] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796828003.151320416] [foxglove_bridge]: Advertising new channel 10 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796828003.151355471] [foxglove_bridge]: Advertising new channel 11 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796828003.151593472] [foxglove_bridge]: Advertising new channel 12 for topic "/cmd_vel"
+[nucleo_bridge-2] [INFO] [1796828008.009970526] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796828016.147482368] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828016.147509034] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828016.149873056] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:53:36Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:53:36Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796828016.150839687] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 17580]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 17581]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 17577]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 17579]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 17578]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 14 17:53:39 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-53-40-070614-mecanum-pi-17774
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [17778]
+[INFO] [nucleo_bridge-2]: process started with pid [17779]
+[INFO] [mecanum_odometry-3]: process started with pid [17780]
+[INFO] [robot_state_publisher-4]: process started with pid [17781]
+[INFO] [foxglove_bridge-5]: process started with pid [17782]
+[robot_state_publisher-4] [WARN] [1796828020.566890933] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796828020.568008676] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796828020.623429189] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:53:40Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796828020.626176359] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796828020.630987736] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796828020.631870015] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796828021.162412251] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796828021.162862733] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796828021.162931474] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796828021.164431439] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796828021.260322429] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796828021.473887455] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796828021.507583182] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796828021.696631678] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796828021.697922791] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796828021.697982402] [foxglove_bridge]: Advertising new channel 10 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796828021.698240976] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796828024.723233770] [foxglove_bridge]: Advertising new channel 12 for topic "/nucleo_status"
+[nucleo_bridge-2] [INFO] [1796828026.497005042] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[foxglove_bridge-5] [INFO] [1796828034.656951897] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [ERROR] [1796828034.658597177] [foxglove_bridge]: Exception thrown in rosgraphPollThread: failed to get topic names and types: rcl node's context is invalid, at ./src/rcl/node.c:404
+[robot_state_publisher-4] [INFO] [1796828034.657205620] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828034.661674199] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:53:54Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:53:54Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796828034.661994866] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 17781]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 17782]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 17778]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 17780]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 17779]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 15 17:53:58 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-53-58-578886-mecanum-pi-18004
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [18016]
+[INFO] [nucleo_bridge-2]: process started with pid [18017]
+[INFO] [mecanum_odometry-3]: process started with pid [18018]
+[INFO] [robot_state_publisher-4]: process started with pid [18019]
+[INFO] [foxglove_bridge-5]: process started with pid [18020]
+[robot_state_publisher-4] [WARN] [1796828038.985406258] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796828038.985843351] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796828039.062428876] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:53:59Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796828039.065692955] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796828039.070474479] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796828039.071571333] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796828039.598360995] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796828039.598739273] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796828039.598798754] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796828039.599094718] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796828039.767406472] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796828039.963616059] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796828040.015825738] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796828040.127684327] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796828040.128946514] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796828040.129009254] [foxglove_bridge]: Advertising new channel 10 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796828040.129270792] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796828043.159254851] [foxglove_bridge]: Advertising new channel 12 for topic "/nucleo_status"
+[nucleo_bridge-2] [INFO] [1796828045.015337175] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[foxglove_bridge-5] [INFO] [1796828053.161684913] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828053.162550247] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[foxglove_bridge-5] [2026-12-09T14:54:13Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:54:13Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796828053.164280416] [foxglove_bridge]: Shutdown complete
+[robot_state_publisher-4] [INFO] [1796828053.161912672] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 18019]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 18020]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 18016]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 18018]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 18017]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 16 17:54:16 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-54-17-080318-mecanum-pi-18212
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [18216]
+[INFO] [nucleo_bridge-2]: process started with pid [18217]
+[INFO] [mecanum_odometry-3]: process started with pid [18218]
+[INFO] [robot_state_publisher-4]: process started with pid [18219]
+[INFO] [foxglove_bridge-5]: process started with pid [18220]
+[robot_state_publisher-4] [WARN] [1796828057.571157600] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796828057.571569804] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796828057.635288444] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:54:17Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796828057.639442080] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796828057.643317418] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796828057.644029289] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796828058.171567270] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796828058.171854178] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796828058.171889475] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796828058.172116234] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796828058.271462459] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796828058.478372235] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796828058.523726314] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796828058.697983806] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796828058.699221752] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796828058.699274438] [foxglove_bridge]: Advertising new channel 10 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796828058.699304160] [foxglove_bridge]: Advertising new channel 11 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796828058.699550253] [foxglove_bridge]: Advertising new channel 12 for topic "/cmd_vel"
+[nucleo_bridge-2] [INFO] [1796828063.521888697] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796828071.665052910] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828071.665051817] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [ERROR] [1796828071.667629858] [foxglove_bridge]: Exception thrown in rosgraphPollThread: failed to get topic names and types: rcl node's context is invalid, at ./src/rcl/node.c:404
+[foxglove_bridge-5] [INFO] [1796828071.669083489] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:54:31Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:54:31Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796828071.670290861] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 18219]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 18220]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 18216]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 18218]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 18217]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 17 17:54:35 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-54-35-588326-mecanum-pi-18442
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [18454]
+[INFO] [nucleo_bridge-2]: process started with pid [18455]
+[INFO] [mecanum_odometry-3]: process started with pid [18456]
+[INFO] [robot_state_publisher-4]: process started with pid [18457]
+[INFO] [foxglove_bridge-5]: process started with pid [18458]
+[robot_state_publisher-4] [WARN] [1796828076.098520880] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796828076.098857492] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796828076.154869458] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:54:36Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796828076.159771761] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796828076.166157807] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796828076.166913252] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796828076.697491370] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796828076.697822092] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796828076.697873167] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796828076.698147185] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796828076.731592361] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796828076.956041058] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796828077.059463960] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796828077.227535746] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796828077.228808267] [foxglove_bridge]: Advertising new channel 9 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796828077.228865285] [foxglove_bridge]: Advertising new channel 10 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796828077.228893174] [foxglove_bridge]: Advertising new channel 11 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796828077.229128193] [foxglove_bridge]: Advertising new channel 12 for topic "/cmd_vel"
+[nucleo_bridge-2] [INFO] [1796828082.048586399] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796828090.167087397] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828090.167062712] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [ERROR] [1796828090.172129089] [foxglove_bridge]: Exception thrown in rosgraphPollThread: failed to get topic names and types: rcl node's context is invalid, at ./src/rcl/node.c:404
+[foxglove_bridge-5] [INFO] [1796828090.172359886] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:54:50Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:54:50Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796828090.173336258] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 18457]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 18458]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 18454]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 18456]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 18455]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 18 17:54:53 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-54-54-075940-mecanum-pi-18650
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [18654]
+[INFO] [nucleo_bridge-2]: process started with pid [18655]
+[INFO] [mecanum_odometry-3]: process started with pid [18656]
+[INFO] [robot_state_publisher-4]: process started with pid [18657]
+[INFO] [foxglove_bridge-5]: process started with pid [18658]
+[robot_state_publisher-4] [WARN] [1796828094.559758390] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796828094.561888430] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796828094.617387878] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:54:54Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796828094.622044200] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796828094.625799279] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796828094.626573651] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796828094.681719673] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796828094.682019470] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796828094.682086599] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796828094.682364044] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796828095.260123693] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796828095.481574932] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796828095.561486693] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796828095.739604241] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796828095.739687130] [foxglove_bridge]: Advertising new channel 9 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796828095.739716315] [foxglove_bridge]: Advertising new channel 10 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796828095.740023223] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796828098.719105183] [foxglove_bridge]: Advertising new channel 12 for topic "/odom"
+[nucleo_bridge-2] [INFO] [1796828100.551133658] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796828108.666519551] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828108.667455163] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828108.667993386] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [ERROR] [1796828108.669587852] [foxglove_bridge]: Exception thrown in rosgraphPollThread: failed to get topic names and types: rcl node's context is invalid, at ./src/rcl/node.c:404
+[foxglove_bridge-5] [2026-12-09T14:55:08Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:55:08Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796828108.670051926] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 18657]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 18658]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 18654]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 18656]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 18655]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 19 17:55:12 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-55-12-582640-mecanum-pi-18884
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [18896]
+[INFO] [nucleo_bridge-2]: process started with pid [18897]
+[INFO] [mecanum_odometry-3]: process started with pid [18898]
+[INFO] [robot_state_publisher-4]: process started with pid [18899]
+[INFO] [foxglove_bridge-5]: process started with pid [18900]
+[robot_state_publisher-4] [WARN] [1796828113.082618334] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796828113.082993816] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796828113.129751365] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:55:13Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796828113.133804927] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796828113.139693602] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796828113.140342640] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796828113.665359438] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796828113.665595345] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796828113.665628531] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796828113.665832086] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796828113.756199329] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796828113.951352408] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796828114.055729929] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796828114.204369478] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796828114.204450423] [foxglove_bridge]: Advertising new channel 9 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796828114.204478886] [foxglove_bridge]: Advertising new channel 10 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796828114.204776034] [foxglove_bridge]: Advertising new channel 11 for topic "/cmd_vel"
+[foxglove_bridge-5] [INFO] [1796828117.528219125] [foxglove_bridge]: Advertising new channel 12 for topic "/odom"
+[nucleo_bridge-2] [INFO] [1796828119.044903541] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[robot_state_publisher-4] [INFO] [1796828127.172105285] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828127.172978027] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [ERROR] [1796828127.175661123] [foxglove_bridge]: Exception thrown in rosgraphPollThread: failed to get topic names and types: rcl node's context is invalid, at ./src/rcl/node.c:404
+[foxglove_bridge-5] [INFO] [1796828127.178427461] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] [2026-12-09T14:55:27Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:55:27Z INFO  foxglove::websocket::server] Shutdown complete
+[foxglove_bridge-5] [INFO] [1796828127.180378241] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 18899]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 18900]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 18896]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 18898]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 18897]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
+=== run 20 17:55:30 ===
+[INFO] [launch]: All log files can be found below /home/isaac/.ros/log/2026-12-09-17-55-31-086674-mecanum-pi-19094
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mecanum_kinematics-1]: process started with pid [19098]
+[INFO] [nucleo_bridge-2]: process started with pid [19099]
+[INFO] [mecanum_odometry-3]: process started with pid [19100]
+[INFO] [robot_state_publisher-4]: process started with pid [19101]
+[INFO] [foxglove_bridge-5]: process started with pid [19102]
+[robot_state_publisher-4] [WARN] [1796828131.489765155] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796828131.490095100] [robot_state_publisher]: Robot initialized
+[foxglove_bridge-5] [INFO] [1796828131.564186043] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[foxglove_bridge-5] [2026-12-09T14:55:31Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-5] [INFO] [1796828131.567216752] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-5] [INFO] [1796828131.568816458] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-5] [INFO] [1796828131.569452718] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[foxglove_bridge-5] [INFO] [1796828132.105036513] [foxglove_bridge]: Advertising new channel 4 for topic "/tf"
+[foxglove_bridge-5] [INFO] [1796828132.105401976] [foxglove_bridge]: Advertising new channel 5 for topic "/robot_description"
+[foxglove_bridge-5] [INFO] [1796828132.105432162] [foxglove_bridge]: Advertising new channel 6 for topic "/tf_static"
+[foxglove_bridge-5] [INFO] [1796828132.108671648] [foxglove_bridge]: Advertising new channel 7 for topic "/joint_states"
+[mecanum_kinematics-1] [INFO] [1796828132.255504959] [mecanum_kinematics]: mecanum_kinematics node started
+[mecanum_odometry-3] [INFO] [1796828132.455921812] [mecanum_odometry]: mecanum_odometry node started
+[nucleo_bridge-2] [INFO] [1796828132.533340742] [nucleo_bridge]: nucleo_bridge ready on /dev/ttyACM0, arming in 5.0 s
+[foxglove_bridge-5] [INFO] [1796828132.646653540] [foxglove_bridge]: Advertising new channel 8 for topic "/wheel_speeds"
+[foxglove_bridge-5] [INFO] [1796828132.646737373] [foxglove_bridge]: Advertising new channel 9 for topic "/wheel_speeds_cmd"
+[foxglove_bridge-5] [INFO] [1796828132.647920375] [foxglove_bridge]: Advertising new channel 10 for topic "/odom"
+[foxglove_bridge-5] [INFO] [1796828132.647970338] [foxglove_bridge]: Advertising new channel 11 for topic "/nucleo_status"
+[foxglove_bridge-5] [INFO] [1796828135.564455051] [foxglove_bridge]: Advertising new channel 12 for topic "/cmd_vel"
+[nucleo_bridge-2] [INFO] [1796828137.521970641] [nucleo_bridge]: nucleo_bridge armed
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[foxglove_bridge-5] [INFO] [1796828145.679486216] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828145.680454829] [foxglove_bridge]: Shutting down foxglove_bridge
+[foxglove_bridge-5] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[foxglove_bridge-5] [2026-12-09T14:55:45Z INFO  foxglove::websocket::server] Shutting down
+[foxglove_bridge-5] [2026-12-09T14:55:45Z INFO  foxglove::websocket::server] Shutdown complete
+[robot_state_publisher-4] [INFO] [1796828145.679514513] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[foxglove_bridge-5] [INFO] [1796828145.681997461] [foxglove_bridge]: Shutdown complete
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 19101]
+[INFO] [foxglove_bridge-5]: process has finished cleanly [pid 19102]
+[INFO] [mecanum_kinematics-1]: process has finished cleanly [pid 19098]
+[INFO] [mecanum_odometry-3]: process has finished cleanly [pid 19100]
+[INFO] [nucleo_bridge-2]: process has finished cleanly [pid 19099]
+[INFO] [launch]: process[nucleo_bridge-2] was required: shutting down launched system
