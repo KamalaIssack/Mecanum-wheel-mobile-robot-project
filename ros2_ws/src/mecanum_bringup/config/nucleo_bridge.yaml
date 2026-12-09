@@ -26,3 +26,8 @@ nucleo_bridge:
 
     # Just under the firmware's 42 rad/s rejection limit.
     max_wheel_speed: 41.9
+
+    # Seconds between the handshake and E,1. The start-up DDS stalls found in
+    # HB1 (9 Dec 2026) all came within 3 s of start-up, so they now pass while
+    # the board is still disarmed and its watchdog is off.
+    arm_delay: 5.0

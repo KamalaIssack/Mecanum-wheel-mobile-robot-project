@@ -5,6 +5,7 @@ import re
 
 from ament_index_python.packages import get_package_share_directory
 from mecanum_control.nucleo_bridge import (
+    command_goal,
     FIRMWARE_TICK,
     fresh_goal,
     integrate_angles,
@@ -75,6 +76,14 @@ def test_fresh_goal_returns_a_copy():
     goal = fresh_goal(TARGET, 100.0, now=100.1, timeout=0.5)
     goal[0] = 99.0
     assert TARGET[0] == 4.0
+
+
+def test_disarmed_goal_is_zeros_even_with_a_fresh_command():
+    assert command_goal(False, TARGET, 100.0, now=100.1, timeout=0.5) == ZEROS
+
+
+def test_armed_goal_is_the_fresh_command():
+    assert command_goal(True, TARGET, 100.0, now=100.1, timeout=0.5) == TARGET
 
 
 def test_ramp_reaches_4_in_two_steps():

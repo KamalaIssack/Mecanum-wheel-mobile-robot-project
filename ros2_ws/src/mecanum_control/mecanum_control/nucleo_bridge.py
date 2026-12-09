@@ -14,8 +14,9 @@ published on /joint_states, with the wheel angle accumulated here, so
 robot_state_publisher can place the four wheel frames. The board state from
 S lines is published on /nucleo_status.
 
-Start-up: newline, E,0, then K and I, each confirmed by its reply, then E,1.
-The node refuses to arm if any reply is missing. Exit: C,0,0,0,0 then E,0.
+Start-up: newline, E,0, then K and I, each confirmed by its reply. E,1 is
+sent arm_delay seconds later (see arm_board), and the node exits if any reply
+is missing. Exit: C,0,0,0,0 then E,0.
 """
 
 import math
@@ -97,6 +98,16 @@ def ramp_toward(sent, goal, max_step, max_speed):
     return out
 
 
+def command_goal(armed, target, target_time, now, timeout):
+    """Return the wheel goal for the next C line: zeros unless the board is armed."""
+    # Hold the ramp at zero while disarmed: a command arriving during
+    # arm_delay would otherwise ramp up unseen, and the first C line after
+    # arming would jump straight to that speed.
+    if not armed:
+        return list(ZEROS)
+    return fresh_goal(target, target_time, now, timeout)
+
+
 def integrate_angles(angles, velocities, dt):
     """Return angles advanced by velocities * dt (rad, rad/s, s)."""
     # Not wrapped to [-pi, pi]: robot_state_publisher accepts any value and
@@ -121,6 +132,12 @@ class NucleoBridge(Node):
         self.declare_parameter('ack_timeout', 0.5)
         self.declare_parameter('max_accel', 20.0)
         self.declare_parameter('max_wheel_speed', 41.9)
+        # While the nodes discover each other after start-up, a DDS publish()
+        # can block this thread for about 320 ms (HB1, 9 Dec 2026: all 10
+        # stalls came 0.7 to 3.0 s after start-up). The firmware watchdog
+        # only runs while armed, so arming after that window keeps such a
+        # stall from tripping it.
+        self.declare_parameter('arm_delay', 5.0)
 
         port = self.get_parameter('port').value
         baud = self.get_parameter('baud').value
@@ -131,6 +148,7 @@ class NucleoBridge(Node):
         self.ack_timeout = self.get_parameter('ack_timeout').value
         self.max_step = self.get_parameter('max_accel').value * self.period
         self.max_speed = self.get_parameter('max_wheel_speed').value
+        arm_delay = self.get_parameter('arm_delay').value
 
         # The state is published only on change, so late subscribers such as
         # Foxglove need TRANSIENT_LOCAL to receive the current one.
@@ -155,9 +173,10 @@ class NucleoBridge(Node):
             self.stop_board()  # never leave the board armed after a failure
             raise
 
-        self.set_state('ARMED')
+        self.set_state('DISARMED')  # arm_board sends E,1 after arm_delay
         self.last_ack_time = time.monotonic()
         self.ack_warned = False
+        self.arm_sent_time = None  # set when E,1 goes out
 
         self.pub = self.create_publisher(WheelSpeeds, 'wheel_speeds', 10)
         self.joint_pub = self.create_publisher(JointState, 'joint_states', 10)
@@ -168,8 +187,11 @@ class NucleoBridge(Node):
         # V and D lines arrive at 50 Hz each, so read far more often than that.
         self.read_timer = self.create_timer(0.01, self.read_serial)
         self.send_timer = self.create_timer(self.period, self.send_heartbeat)
+        # One-shot: arm_board cancels it on its first call.
+        self.arm_timer = self.create_timer(arm_delay, self.arm_board)
 
-        self.get_logger().info('nucleo_bridge armed on %s' % port)
+        self.get_logger().info(
+            'nucleo_bridge ready on %s, arming in %.1f s' % (port, arm_delay))
 
     # ----- serial helpers -------------------------------------------------
 
@@ -204,7 +226,7 @@ class NucleoBridge(Node):
     # ----- start and stop ---------------------------------------------------
 
     def handshake(self):
-        """Disarm, set and confirm both gains, then arm."""
+        """Disarm, then set and confirm both gains. Arming comes later."""
         time.sleep(0.2)  # port settle, as in the bench tools
         self.ser.reset_input_buffer()
 
@@ -225,9 +247,14 @@ class NucleoBridge(Node):
             if not self.wait_for('A,%s,%.2f' % (tag, value)):
                 raise BridgeError('gain %s,%.2f not acknowledged' % (tag, value))
 
+    def arm_board(self):
+        """Send E,1 once, arm_delay seconds after start-up."""
+        self.arm_timer.cancel()
+        # Never wait for the reply here: blocking the executor is what tripped
+        # the watchdog in HB1. S,ARMED arrives through read_serial, and
+        # send_heartbeat checks that it came.
         self.write_line('E,1')
-        if not self.wait_for('S,ARMED'):
-            raise BridgeError('no S,ARMED reply to E,1')
+        self.arm_sent_time = time.monotonic()
 
     def stop_board(self):
         """Zero the wheels and disarm. Safe to call more than once."""
@@ -262,7 +289,14 @@ class NucleoBridge(Node):
     def send_heartbeat(self):
         """Send one ramped C line, and warn if the board has stopped answering."""
         now = time.monotonic()
-        goal = fresh_goal(self.target, self.target_time, now, self.cmd_timeout)
+        # No S,ARMED in time: a BridgeError raised in a callback ends spin(),
+        # main() stops the board, and the whole launch shuts down.
+        if (self.arm_sent_time is not None and self.state != 'ARMED'
+                and self.state != 'TIMEOUT'
+                and now - self.arm_sent_time > self.ack_timeout):
+            raise BridgeError('no S,ARMED reply to E,1')
+        goal = command_goal(self.state == 'ARMED', self.target, self.target_time,
+                            now, self.cmd_timeout)
         self.sent = ramp_toward(self.sent, goal, self.max_step, self.max_speed)
         self.write_line('C,%.3f,%.3f,%.3f,%.3f' % tuple(self.sent))
 
@@ -322,6 +356,8 @@ class NucleoBridge(Node):
                 'Nucleo watchdog fired (S,TIMEOUT): motors disarmed. '
                 'Restart the bridge to re-arm.'
             )
+        elif state == 'ARMED':
+            self.get_logger().info('nucleo_bridge armed')
         elif state == 'DISARMED' and self.state == 'ARMED':
             # Only this node sends E,0, and only on exit.
             self.get_logger().warning('board disarmed by another sender')
