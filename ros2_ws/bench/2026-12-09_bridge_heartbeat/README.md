@@ -59,7 +59,7 @@ which also records the firmware-side review that ruled out the Nucleo.
 
 ## Setup
 
-- Date: 2026-12-09, at home. Clock times are local time (UTC+3).
+- Date: 2026-12-09, on the bench. Clock times are local time (UTC+3).
 - Robot on its stand, **XT60 unplugged**: no motor power. The bridge arms
   the board (LD2 lights), but nothing can move.
 - Host: Raspberry Pi 5, Ubuntu 24.04 LTS, ROS 2 Jazzy. Middleware: the
