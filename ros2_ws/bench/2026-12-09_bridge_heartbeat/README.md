@@ -377,14 +377,35 @@ plus the time since the previous heartbeat), which is in the table above.
 - **Commands are ignored for the first 5 s** after launch, while the board
   is still disarmed.
 - **The DDS-internal cause of the ~320 ms stall is not identified.**
-- **Open: can the firmware lose its `S,TIMEOUT` status message?** The
-  [27 Nov firmware state report](../../../firmware/stm32/nucleo_f446re/mecanum_drive/FIRMWARE_STATE_REPORT_2026-11-27.md#16-known-issues-todos-and-inconsistencies-current),
-  section 16 (item 6), notes that the single-slot status mailbox can drop
-  an event. Every trip counted in this session was found through its
-  `S,TIMEOUT` line, so a trip whose message was lost would not have been
-  counted, and the fix loop had no instrumentation to show a late
-  heartbeat. This is being checked separately, and this write-up will link
-  the answer.
+- **Checked on 2026-12-10: can the firmware lose its `S,TIMEOUT` status
+  message?** The
+  [27 Nov firmware state report](../../../firmware/stm32/nucleo_f446re/mecanum_drive/FIRMWARE_STATE_REPORT_2026-11-27.md#16-known-issues-todos-and-inconsistencies-current)
+  (section 16, item 6) notes that the single-slot status mailbox can drop
+  an event. Reading `main.c` shows it cannot leave the host believing the
+  board is armed when it is not. The read-and-clear race
+  ([`main.c:370`](../../../firmware/stm32/nucleo_f446re/mecanum_drive/Core/Src/main.c#L370)
+  to
+  [`main.c:371`](../../../firmware/stm32/nucleo_f446re/mecanum_drive/Core/Src/main.c#L371))
+  needs another event already waiting when the watchdog fires, and none
+  can be: right after `S,ARMED` the watchdog timer has just restarted
+  ([`main.c:931`](../../../firmware/stm32/nucleo_f446re/mecanum_drive/Core/Src/main.c#L931)),
+  and after `S,DISARMED` or `S,TIMEOUT` the watchdog is off until the next
+  arm
+  ([`main.c:1090`](../../../firmware/stm32/nucleo_f446re/mecanum_drive/Core/Src/main.c#L1090)).
+  An `E,1` or `E,0` parsed in the same pass can replace a pending
+  `TIMEOUT`
+  ([`main.c:1197`](../../../firmware/stm32/nucleo_f446re/mecanum_drive/Core/Src/main.c#L1197)
+  to
+  [`main.c:1198`](../../../firmware/stm32/nucleo_f446re/mecanum_drive/Core/Src/main.c#L1198)),
+  but the line then sent reports the board's real state, and the bridge
+  sends `E,1` only once, after `arm_delay`. In the 60 instrumented runs,
+  all 10 heartbeat gaps over 300 ms produced an `S,TIMEOUT`, and the one
+  234 ms gap did not. No firmware change for now. What remains is that
+  the host cannot ask whether the board is armed (`C` lines are
+  acknowledged while disarmed, report item 4), so a status line lost in
+  transport would leave the motors off without the bridge knowing. That
+  is fail-safe, but silent. An armed flag in the `V` line, or a query
+  command, is planned for the next firmware change.
 
 ## Challenges and how they were handled
 
