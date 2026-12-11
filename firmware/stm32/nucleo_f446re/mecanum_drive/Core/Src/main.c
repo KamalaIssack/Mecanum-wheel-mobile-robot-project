@@ -29,7 +29,14 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-
+/* One IMU sample in raw counts, as the chip sends it. Kept as one struct so
+ * all seven fields always come from the same burst read. */
+typedef struct
+{
+  int16_t ax, ay, az;   /* 8192 counts/g at +-4 g */
+  int16_t temp;         /* unused, but sits between accel and gyro in the burst */
+  int16_t gx, gy, gz;   /* 65.5 counts/(deg/s) at +-500 deg/s */
+} imu_raw_t;
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -83,6 +90,43 @@
 #define DIR_FR (+1)
 #define DIR_RL (-1)
 #define DIR_RR (+1)
+/* ---- MPU-9250 on I2C2 (RM-MPU-9250A-00) ---- */
+
+/* HAL takes the 8-bit address: 7-bit 0x68 (AD0 low on the GY-9250) << 1.
+ * Passing plain 0x68 would address 0x34. */
+#define MPU9250_I2C_ADDR        (0x68 << 1)
+
+#define MPU9250_CONFIG          0x1A
+#define MPU9250_GYRO_CONFIG     0x1B
+#define MPU9250_ACCEL_CONFIG    0x1C
+/* Accel low-pass has its own register on the 9250; CONFIG filters gyro only. */
+#define MPU9250_ACCEL_CONFIG2   0x1D
+#define MPU9250_ACCEL_XOUT_H    0x3B
+#define MPU9250_PWR_MGMT_1      0x6B
+#define MPU9250_PWR_MGMT_2      0x6C
+#define MPU9250_WHO_AM_I        0x75
+
+#define MPU6500_ID              0x70   /* this board's chip; no magnetometer, not needed */
+#define MPU9250_ID              0x71
+#define MPU9255_ID              0x73
+#define PWR1_H_RESET            0x80
+#define PWR1_CLK_AUTO           0x01   /* awake, clocked from the gyro PLL */
+#define PWR2_ALL_AXES_ON        0x00
+/* Both filters sit below the 25 Hz Nyquist limit of the 50 Hz reads, so motor
+ * shaft vibration (~43 Hz at the duty ceiling) is cut before it can alias. */
+#define CONFIG_DLPF_20HZ        0x04   /* gyro 20 Hz, 9.9 ms delay */
+#define ACCEL_DLPF_21HZ         0x04   /* accel 21.2 Hz, 8.87 ms delay */
+/* +-500 deg/s: ~2.9x headroom over the ~174 deg/s top yaw rate at the duty
+ * ceiling. FCHOICE_B bits stay 00 so the gyro filter is used. */
+#define GYRO_FS_500DPS          0x08
+#define ACCEL_FS_4G             0x08   /* headroom for wheel impacts */
+
+#define IMU_BURST_LEN           14     /* accel x3, temp, gyro x3, 2 bytes each */
+/* Applied by HAL per waiting stage, so a failing call can take a few times
+ * this. Measure the real worst case on the bench. */
+#define IMU_I2C_TIMEOUT_MS      2u
+#define IMU_RESET_WAIT_MS       100u
+#define IMU_STARTUP_WAIT_MS     50u    /* gyro start-up before the first read */
 
 
 /* USER CODE END PD */
@@ -93,6 +137,8 @@
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
+I2C_HandleTypeDef hi2c2;
+
 TIM_HandleTypeDef htim1;
 TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim3;
@@ -200,6 +246,13 @@ volatile uint8_t status_event = 0;
  * explicit motors_arm() permits motion. volatile: the Step 5 watchdog clears it
  * from interrupt context while the main loop reads it. */
 volatile uint8_t motors_armed = 0;
+/* IMU state. Main-loop only (never touched by an ISR), so not volatile. */
+imu_raw_t imu_raw = {0};         /* last good sample; kept when a read fails */
+uint8_t  imu_ok = 0;             /* reads only run after a full init */
+uint8_t  imu_who_am_i = 0;       /* 0 after boot = the chip never answered */
+uint8_t  imu_init_fail_step = 0; /* 0 = OK, else the failed step 1..8 */
+uint8_t  imu_sample_valid = 0;   /* this tick's read succeeded (8C sends M only then) */
+uint32_t imu_read_errors = 0;
 
 /* USER CODE END PV */
 
@@ -214,6 +267,7 @@ static void MX_TIM5_Init(void);
 static void MX_TIM8_Init(void);
 static void MX_TIM6_Init(void);
 static void MX_USART2_UART_Init(void);
+static void MX_I2C2_Init(void);
 /* USER CODE BEGIN PFP */
 void motor_set(TIM_HandleTypeDef *htim, uint32_t rpwm_ch, uint32_t lpwm_ch,
                GPIO_TypeDef *en_port, uint16_t ren_pin, uint16_t len_pin,
@@ -240,6 +294,10 @@ static void parse_command(const char *s);
 static int16_t wheel_duty(float target, float measured, volatile float *integ);
 void apply_velocity_control(void);
 static void parse_gain(const char *s);
+uint8_t mpu9250_init(void);
+void    mpu9250_read(void);
+static HAL_StatusTypeDef mpu9250_write_reg(uint8_t reg, uint8_t value);
+static int16_t be16_to_int16(const uint8_t *bytes);
 
 /* USER CODE END PFP */
 
@@ -285,6 +343,7 @@ int main(void)
   MX_TIM8_Init();
   MX_TIM6_Init();
   MX_USART2_UART_Init();
+  MX_I2C2_Init();
   /* USER CODE BEGIN 2 */
   /* Start PWM on all 8 channels */
   HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
@@ -308,6 +367,9 @@ int main(void)
 
 
 
+  /* Before TIM6 starts, so the ~150 ms of waits cannot stall the tick. No
+   * Error_Handler() on failure: a missing IMU must not stop motor control. */
+  mpu9250_init();
   /* _IT enables the interrupt; plain Start would never fire the callback */
   HAL_TIM_Base_Start_IT(&htim6);
 
@@ -328,6 +390,10 @@ int main(void)
     {
       tx_ready = 0;   /* clear before the send: a sample arriving during
                        * transmit stays pending rather than being dropped */
+
+      /* Before V and D: those take ~6 ms on the UART, so reading first keeps
+       * the IMU sample within ~0.5 ms of this tick's encoder sample. */
+      mpu9250_read();
 
       /* Snapshot the volatile velocities so all four fields in a line come
        * from one instant, even if the ISR updates them mid-format. */
@@ -376,11 +442,11 @@ int main(void)
     }
     /* USER CODE END WHILE */
 
-
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
 }
+
 /**
   * @brief System Clock Configuration
   * @retval None
@@ -433,6 +499,40 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
+}
+
+/**
+  * @brief I2C2 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_I2C2_Init(void)
+{
+
+  /* USER CODE BEGIN I2C2_Init 0 */
+
+  /* USER CODE END I2C2_Init 0 */
+
+  /* USER CODE BEGIN I2C2_Init 1 */
+
+  /* USER CODE END I2C2_Init 1 */
+  hi2c2.Instance = I2C2;
+  hi2c2.Init.ClockSpeed = 400000;
+  hi2c2.Init.DutyCycle = I2C_DUTYCYCLE_2;
+  hi2c2.Init.OwnAddress1 = 0;
+  hi2c2.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+  hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+  hi2c2.Init.OwnAddress2 = 0;
+  hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+  hi2c2.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+  if (HAL_I2C_Init(&hi2c2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN I2C2_Init 2 */
+
+  /* USER CODE END I2C2_Init 2 */
+
 }
 
 /**
@@ -1282,6 +1382,117 @@ void process_rx(void)
 }
 
 
+/* ---- MPU-9250 driver: blocking I2C, main loop only ----
+ * Never call from an ISR: SysTick shares TIM6's priority, so inside the TIM6
+ * callback HAL_GetTick() stops and the I2C timeout could never expire. */
+
+static HAL_StatusTypeDef mpu9250_write_reg(uint8_t reg, uint8_t value)
+{
+    return HAL_I2C_Mem_Write(&hi2c2, MPU9250_I2C_ADDR, reg,
+                             I2C_MEMADD_SIZE_8BIT, &value, 1,
+                             IMU_I2C_TIMEOUT_MS);
+}
+
+/* The chip sends each value high byte first. */
+static int16_t be16_to_int16(const uint8_t *bytes)
+{
+    return (int16_t)(uint16_t)(((uint16_t)bytes[0] << 8) | bytes[1]);
+}
+
+/* Returns 1 on success. On failure records the step in imu_init_fail_step and
+ * leaves imu_ok = 0, so the main loop skips the IMU instead of paying a
+ * failing transfer every tick. */
+uint8_t mpu9250_init(void)
+{
+    imu_ok = 0;
+    imu_init_fail_step = 0;
+
+    /* Step 1: identify the chip before writing anything to it. */
+    if (HAL_I2C_Mem_Read(&hi2c2, MPU9250_I2C_ADDR, MPU9250_WHO_AM_I,
+                         I2C_MEMADD_SIZE_8BIT, &imu_who_am_i, 1,
+                         IMU_I2C_TIMEOUT_MS) != HAL_OK
+        || (imu_who_am_i != MPU6500_ID     /* all three share the accel/gyro */
+            && imu_who_am_i != MPU9250_ID  /* register map this driver uses  */
+            && imu_who_am_i != MPU9255_ID))
+    {
+        imu_init_fail_step = 1;
+        return 0;
+    }
+
+    /* Step 2: known state even if only the Nucleo was reset. */
+    if (mpu9250_write_reg(MPU9250_PWR_MGMT_1, PWR1_H_RESET) != HAL_OK)
+    {
+        imu_init_fail_step = 2;
+        return 0;
+    }
+    HAL_Delay(IMU_RESET_WAIT_MS);
+
+    if (mpu9250_write_reg(MPU9250_PWR_MGMT_1, PWR1_CLK_AUTO) != HAL_OK)
+    {
+        imu_init_fail_step = 3;
+        return 0;
+    }
+    if (mpu9250_write_reg(MPU9250_PWR_MGMT_2, PWR2_ALL_AXES_ON) != HAL_OK)
+    {
+        imu_init_fail_step = 4;
+        return 0;
+    }
+    if (mpu9250_write_reg(MPU9250_CONFIG, CONFIG_DLPF_20HZ) != HAL_OK)
+    {
+        imu_init_fail_step = 5;
+        return 0;
+    }
+    if (mpu9250_write_reg(MPU9250_GYRO_CONFIG, GYRO_FS_500DPS) != HAL_OK)
+    {
+        imu_init_fail_step = 6;
+        return 0;
+    }
+    if (mpu9250_write_reg(MPU9250_ACCEL_CONFIG, ACCEL_FS_4G) != HAL_OK)
+    {
+        imu_init_fail_step = 7;
+        return 0;
+    }
+    if (mpu9250_write_reg(MPU9250_ACCEL_CONFIG2, ACCEL_DLPF_21HZ) != HAL_OK)
+    {
+        imu_init_fail_step = 8;
+        return 0;
+    }
+
+    HAL_Delay(IMU_STARTUP_WAIT_MS);
+    imu_ok = 1;
+    return 1;
+}
+
+/* One 14-byte burst from 0x3B: the chip refreshes its output registers only
+ * while the bus is idle, so one burst is one instant. */
+void mpu9250_read(void)
+{
+    uint8_t buf[IMU_BURST_LEN];
+
+    if (!imu_ok)
+    {
+        imu_sample_valid = 0;
+        return;
+    }
+
+    if (HAL_I2C_Mem_Read(&hi2c2, MPU9250_I2C_ADDR, MPU9250_ACCEL_XOUT_H,
+                         I2C_MEMADD_SIZE_8BIT, buf, IMU_BURST_LEN,
+                         IMU_I2C_TIMEOUT_MS) != HAL_OK)
+    {
+        imu_read_errors++;
+        imu_sample_valid = 0;
+        return;
+    }
+
+    imu_raw.ax   = be16_to_int16(&buf[0]);
+    imu_raw.ay   = be16_to_int16(&buf[2]);
+    imu_raw.az   = be16_to_int16(&buf[4]);
+    imu_raw.temp = be16_to_int16(&buf[6]);
+    imu_raw.gx   = be16_to_int16(&buf[8]);
+    imu_raw.gy   = be16_to_int16(&buf[10]);
+    imu_raw.gz   = be16_to_int16(&buf[12]);
+    imu_sample_valid = 1;
+}
 /* USER CODE END 4 */
 
 /**
