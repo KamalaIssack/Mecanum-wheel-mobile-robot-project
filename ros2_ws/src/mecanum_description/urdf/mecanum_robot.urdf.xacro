@@ -71,7 +71,8 @@
   <xacro:property name="imu_x" value="-0.046"/>
   <xacro:property name="imu_y" value="0.005"/>
   <xacro:property name="imu_z" value="0.2084"/>
-  <xacro:property name="imu_yaw" value="${pi}"/>
+  <!-- 0: board X forward, Y left, Z up (remounted 23 Nov; axis signs bench-checked 11 Dec). -->
+  <xacro:property name="imu_yaw" value="0"/>
   <xacro:property name="imu_board_x" value="0.021"/>
   <xacro:property name="imu_board_y" value="0.016"/>
   <xacro:property name="imu_board_z" value="0.002"/>
