@@ -142,10 +142,27 @@ On the host side, `nucleo_bridge` adds its own guards: a wheel command older tha
 - Raspberry Pi 5 (compute)
 - STM32 Nucleo-F446RE (motor firmware)
 - RPLIDAR C1 (360° LiDAR)
-- MPU-9250 IMU (inertial measurement)
+- GY-9250 IMU board (inertial measurement)
 - Pass-through grommets for encoder and driver logic cables from Deck 1
 
-**Status:** Hole layout planned and drilling guide prepared. Mounting not yet started.
+**Status:** The IMU is mounted, wired to the Nucleo and read by the firmware, bench-verified on 2026-12-11. The RPLIDAR C1 is not mounted yet.
+
+#### IMU: from bare board to mounted sensor
+
+| 1. Before soldering | 2. Header fitted, not soldered yet |
+|:-:|:-:|
+| ![Back of the blue GY-9250 board with ten empty header holes, next to the loose 10-pin male header.](docs/images/hardware/imu-before-soldering.webp) | ![Back of the GY-9250 board with the 10-pin header pushed into its holes but not soldered yet, the pin labels from VCC to FSYNC readable.](docs/images/hardware/imu-header-fitted.webp) |
+| **3. After soldering** | **4. Mounted and wired** |
+| ![Back of the GY-9250 board with all ten header joints soldered, held above Deck 2 before mounting. The Nucleo is behind it.](docs/images/hardware/imu-after-soldering.webp) | ![Deck 2 from above: Raspberry Pi 5 on the left, the GY-9250 board screwed down in the middle with its leads on the header, Nucleo-F446RE on the right.](docs/images/hardware/imu-mounted.webp) |
+
+| IMU pin | Nucleo-F446RE | Morpho position |
+|---------|---------------|-----------------|
+| VCC | +5V (feeds the board's own regulator) | CN7 pin 18 |
+| GND | GND | CN7 pin 20 |
+| SCL/SCLK | PB10 (I2C2_SCL) | CN10 pin 25 |
+| SDA/SDI | PC12 (I2C2_SDA) | CN7 pin 3 |
+
+The board is sold as a GY-9250, but its chip answers `WHO_AM_I` with `0x70`, the MPU-6500 ID, so it has an accelerometer and a gyroscope but no magnetometer.
 
 ---
 
@@ -175,7 +192,7 @@ Two tracks can proceed largely in parallel — firmware software work doesn't ne
 |-----------|------|-------|
 | Main compute | Raspberry Pi 5 (8 GB) | Runs ROS 2, SLAM, Nav2 |
 | Microcontroller | STM32 Nucleo-F446RE | ARM Cortex-M4, 180 MHz, 512 KB Flash |
-| IMU | MPU-9250 | I2C interface |
+| IMU | GY-9250 board (MPU-6500 chip) | I2C interface, accelerometer and gyroscope, no magnetometer |
 | LiDAR | RPLIDAR C1 | 360° scanning, USB interface |
 
 ### Power System
