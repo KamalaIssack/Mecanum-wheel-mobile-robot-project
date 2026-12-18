@@ -12,7 +12,9 @@ Nucleo to ROS: every V line (measured wheel speeds, 50 Hz) is published on
 mecanum_odometry runs unchanged on the real robot. The same line is also
 published on /joint_states, with the wheel angle accumulated here, so
 robot_state_publisher can place the four wheel frames. The board state from
-S lines is published on /nucleo_status.
+S lines is published on /nucleo_status. Each M line (raw IMU counts, 50 Hz)
+is published on /imu/data_raw in rad/s and m/s^2, once the gyro bias has been
+measured from the first BIAS_SAMPLES lines while the board is still disarmed.
 
 Start-up: newline, E,0, then K and I, each confirmed by its reply. E,1 is
 sent arm_delay seconds later (see arm_board), and the node exits if any reply
@@ -27,7 +29,7 @@ import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
-from sensor_msgs.msg import JointState
+from sensor_msgs.msg import Imu, JointState
 import serial
 from std_msgs.msg import String
 
@@ -47,6 +49,21 @@ WHEEL_JOINTS = (
 # speed x 0.02 is the exact encoder angle for that tick, whatever the clock
 # or the USB link did. Pi arrival time would add link jitter instead.
 FIRMWARE_TICK = 0.02  # s
+
+# Must match the firmware's IMU ranges (+-500 deg/s, +-4 g).
+GYRO_COUNTS_PER_DPS = 65.5
+ACCEL_COUNTS_PER_G = 8192.0
+GRAVITY = 9.80665  # m/s^2
+
+# Gyro bias calibration: 2 s of M lines with the robot standing still.
+BIAS_SAMPLES = 100
+# About 1 deg/s: a bump makes the readings jump by more than this. First
+# guess, to be checked against real data in 8D.
+BIAS_MAX_SPREAD = 65  # counts
+# About 6 deg/s, a little above the chip's own +-5 deg/s zero-rate limit, so
+# a fast steady turn is not taken for bias. A slow steady turn still passes
+# both checks: only keeping the robot still while it starts prevents that.
+BIAS_MAX = 400  # counts
 
 
 class BridgeError(RuntimeError):
@@ -106,6 +123,45 @@ def command_goal(armed, target, target_time, now, timeout):
     if not armed:
         return list(ZEROS)
     return fresh_goal(target, target_time, now, timeout)
+
+
+def parse_imu(line):
+    """Return the six counts of an 'M,gx,gy,gz,ax,ay,az' line, or None."""
+    parts = line.split(',')
+    if len(parts) != 7 or parts[0] != 'M':
+        return None
+    try:
+        values = tuple(int(p) for p in parts[1:])
+    except ValueError:
+        return None
+    # The chip sends int16 values. Anything outside that range is damage,
+    # for example two numbers merged by a lost comma.
+    if not all(-32768 <= v <= 32767 for v in values):
+        return None
+    return values
+
+
+def gyro_bias(samples):
+    """Return the mean (gx, gy, gz) of samples, or None if the robot moved."""
+    bias = []
+    for axis in zip(*samples):
+        mean = sum(axis) / len(axis)
+        if max(axis) - min(axis) > BIAS_MAX_SPREAD or abs(mean) > BIAS_MAX:
+            return None
+        bias.append(mean)
+    return tuple(bias)
+
+
+def gyro_to_rad_s(count, bias):
+    """Convert one gyro reading in counts to rad/s, bias removed."""
+    return math.radians((count - bias) / GYRO_COUNTS_PER_DPS)
+
+
+def accel_to_m_s2(count):
+    """Convert one accelerometer reading in counts to m/s^2."""
+    # No offset removed: on this board flat az reads about 1.12 g. The EKF
+    # does not use the accelerometer, so it is published as measured.
+    return count / ACCEL_COUNTS_PER_G * GRAVITY
 
 
 def integrate_angles(angles, velocities, dt):
@@ -181,10 +237,13 @@ class NucleoBridge(Node):
         self.pub = self.create_publisher(WheelSpeeds, 'wheel_speeds', 10)
         self.joint_pub = self.create_publisher(JointState, 'joint_states', 10)
         self.angles = list(ZEROS)  # wheel angles in rad, WHEEL_JOINTS order
+        self.imu_pub = self.create_publisher(Imu, 'imu/data_raw', 10)
+        self.bias = None  # (gx, gy, gz) in counts, set by on_imu
+        self.bias_samples = []
         self.sub = self.create_subscription(
             WheelSpeeds, 'wheel_speeds_cmd', self.on_cmd, 10
         )
-        # V and D lines arrive at 50 Hz each, so read far more often than that.
+        # V, D and M lines arrive at 50 Hz each, so read far more often than that.
         self.read_timer = self.create_timer(0.01, self.read_serial)
         self.send_timer = self.create_timer(self.period, self.send_heartbeat)
         # One-shot: arm_board cancels it on its first call.
@@ -255,6 +314,10 @@ class NucleoBridge(Node):
         # send_heartbeat checks that it came.
         self.write_line('E,1')
         self.arm_sent_time = time.monotonic()
+        if self.bias is None:
+            self.get_logger().warning(
+                'gyro bias not measured before arming: /imu/data_raw stays '
+                'silent. Relaunch with the robot standing still.')
 
     def stop_board(self):
         """Zero the wheels and disarm. Safe to call more than once."""
@@ -318,6 +381,8 @@ class NucleoBridge(Node):
                 self.note_ack(line)
             elif line.startswith('S,'):
                 self.on_status(line)
+            elif line.startswith('M,'):
+                self.on_imu(line)
 
     def publish_measured(self, line):
         """Publish one V line on /wheel_speeds and on /joint_states."""
@@ -336,6 +401,46 @@ class NucleoBridge(Node):
         js.position = list(self.angles)
         js.velocity = list(values)
         self.joint_pub.publish(js)
+
+    def on_imu(self, line):
+        """Measure the gyro bias from the first M lines, then publish each one."""
+        values = parse_imu(line)
+        if values is None:
+            return  # garbled; the next line arrives in 20 ms
+        gx, gy, gz, ax, ay, az = values
+
+        if self.bias is None:
+            # Once E,1 is out the wheels can turn the robot, and a slow
+            # steady turn would pass for bias. No data is safer than a
+            # wrong bias that looks normal.
+            if self.arm_sent_time is not None:
+                return
+            self.bias_samples.append((gx, gy, gz))
+            if len(self.bias_samples) < BIAS_SAMPLES:
+                return
+            self.bias = gyro_bias(self.bias_samples)
+            self.bias_samples = []
+            if self.bias is None:
+                self.get_logger().warning(
+                    'robot moved during gyro calibration, measuring again')
+            else:
+                self.get_logger().info(
+                    'gyro bias %.1f, %.1f, %.1f counts' % self.bias)
+            return
+
+        msg = Imu()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = 'imu_link'
+        # Element 0 = -1 is the sensor_msgs convention for "no orientation".
+        # The other covariances stay 0 until 8E sets real values.
+        msg.orientation_covariance[0] = -1.0
+        msg.angular_velocity.x = gyro_to_rad_s(gx, self.bias[0])
+        msg.angular_velocity.y = gyro_to_rad_s(gy, self.bias[1])
+        msg.angular_velocity.z = gyro_to_rad_s(gz, self.bias[2])
+        msg.linear_acceleration.x = accel_to_m_s2(ax)
+        msg.linear_acceleration.y = accel_to_m_s2(ay)
+        msg.linear_acceleration.z = accel_to_m_s2(az)
+        self.imu_pub.publish(msg)
 
     def note_ack(self, line):
         """Restart the ack clock on a velocity ack."""

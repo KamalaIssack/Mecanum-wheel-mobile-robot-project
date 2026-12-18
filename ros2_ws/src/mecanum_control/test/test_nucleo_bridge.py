@@ -5,11 +5,16 @@ import re
 
 from ament_index_python.packages import get_package_share_directory
 from mecanum_control.nucleo_bridge import (
+    accel_to_m_s2,
+    BIAS_SAMPLES,
     command_goal,
     FIRMWARE_TICK,
     fresh_goal,
+    gyro_bias,
+    gyro_to_rad_s,
     integrate_angles,
     parse_four,
+    parse_imu,
     parse_status,
     ramp_toward,
     WHEEL_JOINTS,
@@ -132,3 +137,60 @@ def test_wheel_joints_match_urdf():
     assert '<joint name="${prefix}_wheel_joint"' in xacro
     prefixes = re.findall(r'<xacro:mecanum_wheel prefix="(\w+)"', xacro)
     assert tuple(p + '_wheel_joint' for p in prefixes) == WHEEL_JOINTS
+
+
+# ----- IMU (8C) ---------------------------------------------------------------
+
+def test_parse_imu_reads_m_line():
+    assert parse_imu('M,-190,-10,16,240,210,9140') == (-190, -10, 16, 240, 210, 9140)
+
+
+def test_parse_imu_reads_int16_limits():
+    assert parse_imu('M,-32768,0,0,0,0,32767') == (-32768, 0, 0, 0, 0, 32767)
+
+
+@pytest.mark.parametrize('line', [
+    'M,-190,-10,16,240,210',
+    'M,-190,-10,16,240,210,9140,1',
+    'M,-190,-10,1x6,240,210,9140',
+    'M,-190,-10,16.5,240,210,9140',
+    'M,-190,-10,16,240,210,91409140',
+    'V,-190,-10,16,240,210,9140',
+    '',
+])
+def test_parse_imu_rejects_bad_lines(line):
+    assert parse_imu(line) is None
+
+
+def test_gyro_removes_bias_before_converting():
+    assert gyro_to_rad_s(1000, 16) == pytest.approx(0.26220, abs=1e-5)
+    assert gyro_to_rad_s(-1000, 16) == pytest.approx(-0.27073, abs=1e-5)
+
+
+def test_gyro_reads_zero_at_the_bias():
+    assert gyro_to_rad_s(16, 16) == 0.0
+
+
+def test_accel_one_g_is_standard_gravity():
+    assert accel_to_m_s2(8192) == pytest.approx(9.80665)
+
+
+def test_bias_is_the_mean_of_each_axis():
+    samples = [(-191, -10, 14), (-189, -11, 19), (-190, -9, 15), (-190, -10, 18)]
+    assert gyro_bias(samples) == pytest.approx((-190.0, -10.0, 16.5))
+
+
+def test_bias_rejects_a_bump():
+    samples = [(-190, -10, 16)] * (BIAS_SAMPLES - 1) + [(-190, -10, 400)]
+    assert gyro_bias(samples) is None
+
+
+def test_bias_rejects_a_fast_steady_turn():
+    # 10 deg/s is 655 counts, on top of a 16-count bias.
+    assert gyro_bias([(-190, -10, 671)] * BIAS_SAMPLES) is None
+
+
+def test_slow_steady_turn_passes_both_checks():
+    # 3 deg/s looks exactly like bias. This is why the robot must stand
+    # still at launch; the test keeps that limit visible.
+    assert gyro_bias([(-190, -10, 213)] * BIAS_SAMPLES) == (-190.0, -10.0, 213.0)
