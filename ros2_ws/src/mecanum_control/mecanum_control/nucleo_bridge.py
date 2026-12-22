@@ -65,6 +65,15 @@ BIAS_MAX_SPREAD = 65  # counts
 # both checks: only keeping the robot still while it starts prevents that.
 BIAS_MAX = 400  # counts
 
+# Imu covariances: variance on the diagonal of each row-major 3x3. A zero
+# tells the EKF "perfect", and it then trusts this reading over everything.
+# Gyro: first guess, sigma 0.01 rad/s; 8D replaces it with the spread
+# measured at rest. Accel: sigma about 1.2 m/s^2, the size of the
+# uncorrected 0.12 g excess on az. The EKF does not fuse the accelerometer;
+# the value warns any other reader not to trust it.
+GYRO_VARIANCE = 1e-4  # (rad/s)^2
+ACCEL_VARIANCE = 1.44  # (m/s^2)^2
+
 
 class BridgeError(RuntimeError):
     """A failure that ends the bridge with one readable message."""
@@ -162,6 +171,13 @@ def accel_to_m_s2(count):
     # No offset removed: on this board flat az reads about 1.12 g. The EKF
     # does not use the accelerometer, so it is published as measured.
     return count / ACCEL_COUNTS_PER_G * GRAVITY
+
+
+def diagonal3(variance):
+    """Return a row-major 3x3 covariance with variance on the diagonal."""
+    return [variance, 0.0, 0.0,
+            0.0, variance, 0.0,
+            0.0, 0.0, variance]
 
 
 def integrate_angles(angles, velocities, dt):
@@ -432,8 +448,9 @@ class NucleoBridge(Node):
         msg.header.stamp = self.get_clock().now().to_msg()
         msg.header.frame_id = 'imu_link'
         # Element 0 = -1 is the sensor_msgs convention for "no orientation".
-        # The other covariances stay 0 until 8E sets real values.
         msg.orientation_covariance[0] = -1.0
+        msg.angular_velocity_covariance = diagonal3(GYRO_VARIANCE)
+        msg.linear_acceleration_covariance = diagonal3(ACCEL_VARIANCE)
         msg.angular_velocity.x = gyro_to_rad_s(gx, self.bias[0])
         msg.angular_velocity.y = gyro_to_rad_s(gy, self.bias[1])
         msg.angular_velocity.z = gyro_to_rad_s(gz, self.bias[2])

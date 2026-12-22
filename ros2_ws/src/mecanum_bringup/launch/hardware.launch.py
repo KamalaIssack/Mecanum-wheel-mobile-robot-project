@@ -2,7 +2,11 @@
 Real-robot bring-up.
 
 Starts the hardware stack: kinematics, the Nucleo serial bridge, odometry,
-robot_state_publisher and foxglove_bridge.
+the robot_localization EKF, robot_state_publisher and foxglove_bridge.
+
+The EKF fuses /odom and /imu/data_raw and owns odom -> base_link, so
+mecanum_odometry runs with publish_tf False here. control.launch.py has no
+EKF and keeps the odometry node's own transform.
 
 joint_state_publisher is deliberately absent: nucleo_bridge publishes the real
 /joint_states, and a second publisher would fight it with invented values.
@@ -29,6 +33,12 @@ def generate_launch_description():
         FindPackageShare('mecanum_bringup'),
         'config',
         'nucleo_bridge.yaml',
+    ])
+
+    ekf_params = PathJoinSubstitution([
+        FindPackageShare('mecanum_bringup'),
+        'config',
+        'ekf.yaml',
     ])
 
     default_model_path = PathJoinSubstitution([
@@ -81,12 +91,22 @@ def generate_launch_description():
         on_exit=Shutdown(reason='nucleo_bridge exited, stopping the stack'),
     )
 
+    # Still publishes /odom, the EKF's wheel input. Only the transform moves
+    # to the EKF: one publisher per TF edge.
     odometry_node = Node(
         package='mecanum_control',
         executable='mecanum_odometry',
         name='mecanum_odometry',
         output='screen',
-        parameters=[kinematics_params],
+        parameters=[kinematics_params, {'publish_tf': False}],
+    )
+
+    ekf_node = Node(
+        package='robot_localization',
+        executable='ekf_node',
+        name='ekf_node',
+        output='screen',
+        parameters=[ekf_params],
     )
 
     robot_state_publisher_node = Node(
@@ -111,6 +131,7 @@ def generate_launch_description():
         kinematics_node,
         bridge_node,
         odometry_node,
+        ekf_node,
         robot_state_publisher_node,
         foxglove_bridge_node,
     ])

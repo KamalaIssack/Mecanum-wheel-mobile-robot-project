@@ -1,0 +1,45 @@
+# robot_localization EKF for the real robot: fuses wheel odometry and the
+# gyro into /odometry/filtered and owns the odom -> base_link transform.
+# The block name must match name= in hardware.launch.py, or every value
+# below is silently ignored and the node runs on its defaults.
+ekf_node:
+  ros__parameters:
+    # Predict + correct at the rate of /odom and the M line.
+    frequency: 50.0
+
+    # Flat floor: z, roll, pitch and their rates are held at zero.
+    two_d_mode: true
+
+    # Same names as mecanum_odometry and the URDF.
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    # world_frame = odom: this filter estimates odom -> base_link. A later
+    # map-level filter or SLAM owns map -> odom.
+    world_frame: odom
+
+    # mecanum_odometry is launched with publish_tf False, so this is the
+    # only publisher of odom -> base_link. Two publishers make it flicker.
+    publish_tf: true
+
+    # Wheel odometry: speeds only. Its pose is those same speeds summed, so
+    # fusing it as well would count the same evidence twice. vy is a real
+    # measurement on a mecanum base, not a constraint.
+    # Covariances come in the message (mecanum_odometry twist_covariance).
+    odom0: /odom
+    odom0_config: [false, false, false,   # x, y, z
+                   false, false, false,   # roll, pitch, yaw
+                   true,  true,  false,   # vx, vy, vz
+                   false, false, true,    # vroll, vpitch, vyaw
+                   false, false, false]   # ax, ay, az
+
+    # Gyro: turn rate only. The bridge publishes no orientation (no
+    # magnetometer, orientation_covariance[0] = -1), and the accelerometer
+    # stays out: a 1.12 g offset and gravity leaking in on any tilt.
+    # Covariances come in the message (nucleo_bridge GYRO_VARIANCE).
+    imu0: /imu/data_raw
+    imu0_config: [false, false, false,    # x, y, z
+                  false, false, false,    # roll, pitch, yaw
+                  false, false, false,    # vx, vy, vz
+                  false, false, true,     # vroll, vpitch, vyaw
+                  false, false, false]    # ax, ay, az

@@ -8,6 +8,25 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from tf2_ros import TransformBroadcaster
 
+# Twist variances for the EKF, (m/s)^2 and (rad/s)^2. A zero would tell it
+# "perfect". First guesses, to be tuned on the floor against a tape measure.
+# Strafing and turning rely on the rollers sliding, so they are trusted less
+# than driving straight.
+VX_VARIANCE = 1e-4  # sigma 0.01 m/s
+VY_VARIANCE = 4e-4  # sigma 0.02 m/s
+WZ_VARIANCE = 2.5e-3  # sigma 0.05 rad/s
+
+
+def twist_covariance():
+    """Return the row-major 6x6 twist covariance with vx, vy, wz filled."""
+    # Diagonal index = row * 7. Fields this node does not measure stay 0,
+    # the convention for "unknown"; the EKF does not fuse them.
+    cov = [0.0] * 36
+    cov[0] = VX_VARIANCE  # row 0: vx
+    cov[7] = VY_VARIANCE  # row 1: vy
+    cov[35] = WZ_VARIANCE  # row 5: wz (vyaw)
+    return cov
+
 
 class MecanumOdometry(Node):
     def __init__(self):
@@ -132,6 +151,7 @@ class MecanumOdometry(Node):
         odom.twist.twist.linear.x = vx
         odom.twist.twist.linear.y = vy
         odom.twist.twist.angular.z = wz
+        odom.twist.covariance = twist_covariance()
 
         self.odom_pub.publish(odom)
 

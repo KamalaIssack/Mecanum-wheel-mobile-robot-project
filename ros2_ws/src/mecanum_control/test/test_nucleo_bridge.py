@@ -6,12 +6,15 @@ import re
 from ament_index_python.packages import get_package_share_directory
 from mecanum_control.nucleo_bridge import (
     accel_to_m_s2,
+    ACCEL_VARIANCE,
     BIAS_SAMPLES,
     command_goal,
+    diagonal3,
     FIRMWARE_TICK,
     fresh_goal,
     gyro_bias,
     gyro_to_rad_s,
+    GYRO_VARIANCE,
     integrate_angles,
     parse_four,
     parse_imu,
@@ -194,3 +197,22 @@ def test_slow_steady_turn_passes_both_checks():
     # 3 deg/s looks exactly like bias. This is why the robot must stand
     # still at launch; the test keeps that limit visible.
     assert gyro_bias([(-190, -10, 213)] * BIAS_SAMPLES) == (-190.0, -10.0, 213.0)
+
+
+# ----- Covariance (8E) --------------------------------------------------------
+
+def test_diagonal3_fills_indices_0_4_8_only():
+    cov = diagonal3(2.0)
+    assert len(cov) == 9
+    assert [i for i, v in enumerate(cov) if v != 0.0] == [0, 4, 8]
+    assert cov[0] == cov[4] == cov[8] == 2.0
+
+
+def test_imu_variances_are_never_zero():
+    # Zero would make the EKF treat the gyro as perfect.
+    assert GYRO_VARIANCE > 0.0
+    assert ACCEL_VARIANCE > 0.0
+
+
+def test_gyro_is_trusted_more_than_the_accelerometer():
+    assert GYRO_VARIANCE < ACCEL_VARIANCE
