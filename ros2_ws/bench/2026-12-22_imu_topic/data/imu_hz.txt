@@ -1,0 +1,35 @@
+WARNING: topic [/imu/data_raw] does not appear to be published yet
+average rate: 50.492
+	min: 0.010s max: 0.030s std dev: 0.00230s window: 52
+average rate: 50.738
+	min: 0.010s max: 0.030s std dev: 0.00211s window: 103
+average rate: 50.656
+	min: 0.010s max: 0.030s std dev: 0.00190s window: 154
+average rate: 50.619
+	min: 0.010s max: 0.030s std dev: 0.00178s window: 205
+average rate: 50.691
+	min: 0.010s max: 0.030s std dev: 0.00180s window: 256
+average rate: 50.659
+	min: 0.010s max: 0.030s std dev: 0.00174s window: 307
+average rate: 50.638
+	min: 0.010s max: 0.030s std dev: 0.00169s window: 358
+average rate: 50.681
+	min: 0.010s max: 0.030s std dev: 0.00172s window: 409
+average rate: 50.661
+	min: 0.010s max: 0.030s std dev: 0.00168s window: 460
+average rate: 50.645
+	min: 0.010s max: 0.030s std dev: 0.00165s window: 511
+average rate: 50.631
+	min: 0.010s max: 0.030s std dev: 0.00163s window: 562
+average rate: 50.661
+	min: 0.010s max: 0.030s std dev: 0.00165s window: 613
+average rate: 50.649
+	min: 0.010s max: 0.030s std dev: 0.00163s window: 664
+average rate: 50.638
+	min: 0.010s max: 0.030s std dev: 0.00161s window: 715
+average rate: 50.661
+	min: 0.010s max: 0.030s std dev: 0.00163s window: 766
+average rate: 50.651
+	min: 0.010s max: 0.030s std dev: 0.00162s window: 817
+average rate: 50.642
+	min: 0.010s max: 0.030s std dev: 0.00160s window: 868
