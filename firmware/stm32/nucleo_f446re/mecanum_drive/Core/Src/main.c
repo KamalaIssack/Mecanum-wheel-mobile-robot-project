@@ -391,7 +391,7 @@ int main(void)
       tx_ready = 0;   /* clear before the send: a sample arriving during
                        * transmit stays pending rather than being dropped */
 
-      /* Before V and D: those take ~6 ms on the UART, so reading first keeps
+      /* Before the sends: V, D and M take up to ~10 ms, so reading first keeps
        * the IMU sample within ~0.5 ms of this tick's encoder sample. */
       mpu9250_read();
 
@@ -416,13 +416,28 @@ int main(void)
       }
 
       /* Integrals on their own line so V keeps exactly 5 fields and existing
-       * host tools are unaffected. V plus D use about 30% of the link. */
+       * host tools are unaffected. V, D and M together use up to about half of
+       * the link (9.7 of every 20 ms). */
       n = snprintf(buf, sizeof(buf),
                    "D,%+7.2f,%+7.2f,%+7.2f,%+7.2f\n",
                    i_fl, i_fr, i_rl, i_rr);
       if (n > 0)
       {
         HAL_UART_Transmit(&huart2, (uint8_t *)buf, (uint16_t)n, HAL_MAX_DELAY);
+      }
+
+      /* Raw IMU counts: scaling and bias removal live in nucleo_bridge.
+       * Skipped when this tick's read failed, because imu_raw then still
+       * holds the previous sample and would pass for a fresh one. */
+      if (imu_sample_valid)
+      {
+        n = snprintf(buf, sizeof(buf), "M,%d,%d,%d,%d,%d,%d\n",
+                     imu_raw.gx, imu_raw.gy, imu_raw.gz,
+                     imu_raw.ax, imu_raw.ay, imu_raw.az);
+        if (n > 0)
+        {
+          HAL_UART_Transmit(&huart2, (uint8_t *)buf, (uint16_t)n, HAL_MAX_DELAY);
+        }
       }
     }
 

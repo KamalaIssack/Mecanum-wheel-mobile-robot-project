@@ -76,7 +76,7 @@ def check(name, ok, detail=""):
 
 def replies(lines):
     """Everything except telemetry, which streams continuously."""
-    return [l for l in lines if l and not l.startswith(("V,", "D,"))]
+    return [l for l in lines if l and not l.startswith(("V,", "D,", "M,"))]
 
 
 def main():
