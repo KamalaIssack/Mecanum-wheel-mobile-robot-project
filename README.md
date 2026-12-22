@@ -2,7 +2,7 @@
 
 **A four-wheel mecanum-drive robot that drives under its own battery power today, with per-wheel closed-loop velocity control running on all four wheels, driven end to end by ROS 2 on a Raspberry Pi 5: `/cmd_vel` in, real wheel motion and `/odom` out, through `hardware.launch.py`, verified wheels up.**
 
-Most "autonomous robot" portfolio projects stop at Gazebo. This one doesn't: the physical robot has driven under battery power with wheels off the ground, all four BTS7960-driven motors commanded through a real mecanum mixer, and all four quadrature encoders confirmed reading live on hardware. ROS 2 on a Raspberry Pi 5 now drives it end to end: `hardware.launch.py` takes `/cmd_vel` through `mecanum_kinematics` and the `nucleo_bridge` serial-bridge node to the per-wheel PI loops on the Nucleo, and dead-reckoning odometry from the real encoders comes back on `/odom`, verified wheels up on 2026-11-18. The kinematics and odometry are also validated in a full Gazebo Harmonic simulation, to 9 significant figures against the robot's own math. Next come sensor fusion and SLAM, targeting Nav2 autonomous navigation.
+Most "autonomous robot" portfolio projects stop at Gazebo. This one doesn't: the physical robot has driven under battery power with wheels off the ground, all four BTS7960-driven motors commanded through a real mecanum mixer, and all four quadrature encoders confirmed reading live on hardware. ROS 2 on a Raspberry Pi 5 now drives it end to end: `hardware.launch.py` takes `/cmd_vel` through `mecanum_kinematics` and the `nucleo_bridge` serial-bridge node to the per-wheel PI loops on the Nucleo, and dead-reckoning odometry from the real encoders comes back on `/odom`, verified wheels up on 2026-11-18. The kinematics and odometry are also validated in a full Gazebo Harmonic simulation, to 9 significant figures against the robot's own math. An Extended Kalman Filter now fuses the wheel odometry with the IMU's gyro on the robot, checked by pushing and turning it by hand on 2026-12-22: in a 90° turn the wheels alone lost 15° to roller slip, and the filter recovered it. Next come floor driving and SLAM, targeting Nav2 autonomous navigation.
 
 The system splits across two boards by responsibility:
 
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/f964e577-ef93-403b-8885-005ee88034cf
 | R4 | Gazebo Harmonic simulation — headless, `ros_gz` bridge; kinematics/odometry validated against the simulator to 9 significant figures; visualized in Foxglove | ✅ Complete |
 | R5 | Nucleo serial-bridge node `nucleo_bridge`: 100 ms heartbeat, stale-command zeroing, ramp limit, confirmed start-up handshake, measured speeds on `/wheel_speeds`, board state on `/nucleo_status`; 25 pytest cases, bench-verified wheels up on 2026-10-30 and 2026-11-01 ([node](ros2_ws/src/mecanum_control/mecanum_control/nucleo_bridge.py) · [tests](ros2_ws/src/mecanum_control/test/test_nucleo_bridge.py) · [config](ros2_ws/src/mecanum_bringup/config/nucleo_bridge.yaml) · [results](ros2_ws/bench/2026-11-01_nucleo_bridge/)) | ✅ Complete |
 | R6 | Hardware bring-up: `nucleo_bridge` publishes `/joint_states`; `hardware.launch.py` runs the five-node stack (`/cmd_vel` → wheels → `/odom`) on the real robot, verified wheels up on 2026-11-18 ([launch file](ros2_ws/src/mecanum_bringup/launch/hardware.launch.py) · [results](ros2_ws/bench/2026-11-18_hardware_launch/)) | ✅ Complete |
-| R7 | IMU fusion via `robot_localization` | ⏳ Planned |
+| R7 | IMU fusion: `nucleo_bridge` publishes `/imu/data_raw` with the gyro bias removed, and the `robot_localization` EKF fuses it with `/odom` into `/odometry/filtered` and owns the `odom`→`base_link` TF; checked on the robot on 2026-12-22 by hand, motors off, with the final tuning still to come from floor driving ([config](ros2_ws/src/mecanum_bringup/config/ekf.yaml) · [IMU results](ros2_ws/bench/2026-12-22_imu_topic/) · [EKF results](ros2_ws/bench/2026-12-22_ekf_push/)) | ✅ Complete |
 | R8 | RPLIDAR `/scan` integration | ⏳ Planned |
 | R9 | SLAM (`slam_toolbox`) | ⏳ Planned |
 | R10 | Nav2 autonomous navigation | ⏳ Planned |
@@ -145,7 +145,7 @@ On the host side, `nucleo_bridge` adds its own guards: a wheel command older tha
 - GY-9250 IMU board (inertial measurement)
 - Pass-through grommets for encoder and driver logic cables from Deck 1
 
-**Status:** The IMU is mounted, wired to the Nucleo and read by the firmware, bench-verified on 2026-12-11. The RPLIDAR C1 is not mounted yet.
+**Status:** The IMU is mounted, wired to the Nucleo and read by the firmware, bench-verified on 2026-12-11. Its gyro feeds the EKF on the Pi since 2026-12-22. The RPLIDAR C1 is not mounted yet.
 
 #### IMU: from bare board to mounted sensor
 
@@ -178,7 +178,7 @@ Two tracks can proceed largely in parallel — firmware software work doesn't ne
 | 4 | Deck 2 mounting (Raspberry Pi 5, RPLIDAR C1, IMU) | Hardware track — in progress now |
 | 5 | Full cable management and system integration | Stage 4 |
 | 6 | ROS 2 Nucleo serial-bridge node and the `hardware.launch.py` hardware launch file: complete, and the end-to-end run (`/cmd_vel` → wheels → `/odom`) bench-verified wheels up | Stages 1 to 3, complete (done on the bench ahead of stage 5) |
-| 7 | IMU fusion via `robot_localization` | Stage 6 |
+| 7 | IMU fusion via `robot_localization`: complete and checked on the robot by hand; tuning follows with floor driving | Stage 6, complete |
 | 8 | RPLIDAR `/scan` integration + SLAM (`slam_toolbox`) | Stage 6 |
 | 9 | Nav2 autonomous navigation | Stages 7 and 8 |
 
@@ -262,7 +262,8 @@ Wheel naming: **FL** (front-left), **FR** (front-right), **RL** (rear-left), **R
 │       ├── mecanum_bringup/      # Launch files and config, including headless
 │       │                         # Gazebo Harmonic simulation bring-up and
 │       │                         # hardware.launch.py for the real robot; config/
-│       │                         # includes nucleo_bridge.yaml
+│       │                         # includes nucleo_bridge.yaml and
+│       │                         # ekf.yaml
 │       ├── mecanum_description/  # Robot URDF (xacro) + display.launch.py
 │       ├── mecanum_interfaces/   # Custom msg/srv/action definitions
 │       └── mecanum_control/      # mecanum_kinematics, mecanum_odometry,
@@ -416,9 +417,9 @@ Each motor is controlled via a BTS7960 driver using two PWM channels:
 
 **Known issues** (the full lists are in the [R6 bench write-up](ros2_ws/bench/2026-11-18_hardware_launch/#challenges-and-how-they-were-handled) and the [R5 bench write-up](ros2_ws/bench/2026-11-01_nucleo_bridge/#challenges-and-how-they-were-handled)):
 
-- The Nucleo runs on its internal HSI clock, which is about 1.2 to 1.3% fast (visible in the logger row counts). The loop regulates the board's own reading, so a commanded 4 rad/s is really about 4.05 rad/s. Moving to HSE bypass is deliberately parked, not forgotten.
+- The Nucleo runs on its internal HSI clock, which is about 1.2 to 1.3% fast (visible in the logger row counts). The loop regulates the board's own reading, so a commanded 4 rad/s is really about 4.05 rad/s. It also makes `/odom` read distances about 1.3% short, found on 2026-12-22 ([details](ros2_ws/bench/2026-12-22_ekf_push/#the-distance-reads-about-13-short)). Moving to HSE bypass is deliberately parked, not forgotten.
 - Nucleo powered only through the Pi's USB cable: closed on 2026-11-02. All four wheels passed a wheels-up USB-pull test at 2 rad/s (each stopped as soon as the cable was pulled), so powering the Nucleo from Buck A is optional, not a safety requirement. This was tested at low speed only.
-- Watchdog trip after arming: fixed on 2026-12-09. During DDS start-up discovery, a `publish()` in `nucleo_bridge` sometimes blocked its only thread for about 320 ms, so a heartbeat missed the Nucleo's 300 ms watchdog (9 of 40 launches). The bridge now arms the board 5 s after its handshake, and 0 of 20 launches tripped ([details](ros2_ws/bench/2026-12-09_bridge_heartbeat/)).
+- Watchdog trip after arming: fixed on 2026-12-09. During DDS start-up discovery, a `publish()` in `nucleo_bridge` sometimes blocked its only thread for about 320 ms, so a heartbeat missed the Nucleo's 300 ms watchdog (9 of 40 launches). The bridge now arms the board 5 s after its handshake, and 0 of 20 launches tripped ([details](ros2_ws/bench/2026-12-09_bridge_heartbeat/)). It can still happen later in a run: on 2026-12-22 the watchdog tripped once, most likely because a new node joined ([details](ros2_ws/bench/2026-12-22_imu_topic/#challenges-and-how-they-were-handled)). The motors go off, so it is safe, but the heartbeat will move to its own thread before the robot drives on the floor.
 - A one-off crash of the Pi 5's USB host controller when the XT60 was plugged in (`dmesg`: "HC died"). The bridge exited and the launch stopped as designed; a reboot cleared it, and it did not repeat.
 
 For detailed firmware development notes, see [`docs/user-guide/stm32-development-log.md`](docs/user-guide/stm32-development-log.md).

@@ -1,3 +1,13 @@
+#!/usr/bin/env python3
+"""
+Print the wheel-only and EKF poses of one bag side by side.
+
+Usage (needs a sourced ROS 2 Jazzy environment):
+    python3 compare_odom.py <bag_dir>
+
+Used on the bench on 2026-12-22, right after each recording. x is forward,
+y is left, both relative to the pose at the first message of the bag.
+"""
 import math
 import sys
 from nav_msgs.msg import Odometry
