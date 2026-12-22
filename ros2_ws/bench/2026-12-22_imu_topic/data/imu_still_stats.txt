@@ -1,0 +1,8 @@
+samples        2984
+gz mean        -0.000107 rad/s
+gz sigma       0.00075 rad/s
+gz variance    5.617538790493632e-07
+gz min, max    -0.002723 0.002606
+gz mean halves -0.000135 -8e-05
+az mean        10.9306 m/s2
+az sigma       0.0128 m/s2
