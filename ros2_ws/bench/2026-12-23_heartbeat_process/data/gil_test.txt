@@ -1,0 +1,11 @@
+sleep      took  300 ms, side thread: longest gap    5 ms
+sleep      took  300 ms, side thread: longest gap    5 ms
+sleep      took  300 ms, side thread: longest gap    5 ms
+sleep      took  300 ms, side thread: longest gap    5 ms
+sleep      took  300 ms, side thread: longest gap    5 ms
+publish    took  363 ms, side thread: longest gap  366 ms
+publish    took  223 ms, side thread: longest gap  224 ms
+publish    took  222 ms, side thread: longest gap  223 ms
+publish    took  222 ms, side thread: longest gap  223 ms
+publish    took  222 ms, side thread: longest gap  222 ms
+RESULT: publish() FREEZES the side thread
