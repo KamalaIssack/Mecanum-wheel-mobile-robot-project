@@ -128,6 +128,15 @@ typedef struct
 #define IMU_RESET_WAIT_MS       100u
 #define IMU_STARTUP_WAIT_MS     50u    /* gyro start-up before the first read */
 
+/* ---- Independent watchdog (IWDG): resets a hung board ---- */
+#define IWDG_START              0xCCCCu
+#define IWDG_UNLOCK             0x5555u
+#define IWDG_REFRESH            0xAAAAu
+#define IWDG_DIV_32             3u     /* 32 kHz LSI / 32 = 1 count per ms */
+/* 250 counts = 250 ms nominal. The LSI may run anywhere from 17 to 47 kHz, so
+ * really 170 to 470 ms, against a refresh every 20 ms in normal running. */
+#define IWDG_RELOAD             249u
+
 
 /* USER CODE END PD */
 
@@ -281,6 +290,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim);
 
 void motors_disarm(void);
 void motors_arm(void);
+void hang_watchdog_start(void);
 
 
 
@@ -377,6 +387,8 @@ int main(void)
    * HAL_UART_RxCpltCallback, so this one call starts a self-sustaining chain. */
   HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
 
+  /* Last, so the ~150 ms of IMU waits above cannot trip it. */
+  hang_watchdog_start();
 
   /* USER CODE END 2 */
 
@@ -388,6 +400,11 @@ int main(void)
      * 50 Hz, so no HAL_Delay is needed. */
     if (tx_ready)
     {
+      /* Refreshed only here: TIM6 sets tx_ready and the main loop consumes it,
+       * so this line proves both are alive. A stall in either resets the
+       * board, which boots disarmed. */
+      IWDG->KR = IWDG_REFRESH;
+
       tx_ready = 0;   /* clear before the send: a sample arriving during
                        * transmit stays pending rather than being dropped */
 
@@ -1507,6 +1524,46 @@ void mpu9250_read(void)
     imu_raw.gy   = be16_to_int16(&buf[10]);
     imu_raw.gz   = be16_to_int16(&buf[12]);
     imu_sample_valid = 1;
+}
+
+/* Last-resort motor cut for a crashed program. Direct register writes only:
+ * after a fault the HAL handles in RAM cannot be trusted, and no interrupt
+ * runs any more, so the command watchdog in TIM6 is dead too. The enables act
+ * at once; a new duty waits up to 1 ms for the next PWM period. */
+void motors_emergency_off(void)
+{
+    __disable_irq();
+
+    GPIOC->BSRR = (uint32_t)(M1_REN_Pin | M1_LEN_Pin | M2_REN_Pin | M2_LEN_Pin
+                           | M3_REN_Pin | M3_LEN_Pin | M4_REN_Pin | M4_LEN_Pin) << 16;
+
+    TIM3->CCR1 = 0;
+    TIM3->CCR2 = 0;
+    TIM3->CCR3 = 0;
+    TIM3->CCR4 = 0;
+    TIM4->CCR1 = 0;
+    TIM4->CCR2 = 0;
+    TIM4->CCR3 = 0;
+    TIM4->CCR4 = 0;
+
+    GPIOA->BSRR = (uint32_t)LD2_Pin << 16;   /* LD2 off = not armed */
+}
+
+/* Starts the independent watchdog. It has its own clock and, once started,
+ * only a reset stops it, so no software fault can switch it off. */
+void hang_watchdog_start(void)
+{
+    /* Without this, every debugger breakpoint would reset the board. */
+    __HAL_DBGMCU_FREEZE_IWDG();
+
+    IWDG->KR  = IWDG_START;
+    IWDG->KR  = IWDG_UNLOCK;
+    IWDG->PR  = IWDG_DIV_32;
+    IWDG->RLR = IWDG_RELOAD;
+    while (IWDG->SR != 0u)   /* settings cross into the LSI clock domain */
+    {
+    }
+    IWDG->KR  = IWDG_REFRESH;
 }
 /* USER CODE END 4 */
 
