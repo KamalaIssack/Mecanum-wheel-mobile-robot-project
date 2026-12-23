@@ -1,11 +1,14 @@
 """
 Serial bridge between ROS 2 and the Nucleo motor controller.
 
-ROS to Nucleo: the latest /wheel_speeds_cmd is re-sent as a C line every
-heartbeat_period (the heartbeat that feeds the firmware's 300 ms watchdog).
-A command older than cmd_timeout is replaced by zeros, so a dead upstream
-node stops the robot instead of the heartbeat hiding it. The change per
-heartbeat is limited by max_accel.
+The USB port belongs to a second process, serial_keeper, started from here.
+It sends the heartbeat that feeds the firmware's 300 ms watchdog, so a
+publish() stuck in DDS no longer stops it.
+
+ROS to Nucleo: the latest /wheel_speeds_cmd is given to the keeper as a C
+line every heartbeat_period, and the keeper ramps toward it. A command older
+than cmd_timeout is replaced by zeros, so a dead upstream node stops the
+robot instead of the heartbeat hiding it.
 
 Nucleo to ROS: every V line (measured wheel speeds, 50 Hz) is published on
 /wheel_speeds, the same contract joint_state_adapter fills in simulation, so
@@ -18,22 +21,24 @@ measured from the first BIAS_SAMPLES lines while the board is still disarmed.
 
 Start-up: newline, E,0, then K and I, each confirmed by its reply. E,1 is
 sent arm_delay seconds later (see arm_board), and the node exits if any reply
-is missing. Exit: C,0,0,0,0 then E,0.
+is missing. Exit: C,0,0,0,0 then E,0, sent again by the keeper as it closes.
 """
 
 import math
+import os
+import subprocess
+import sys
 import time
 
+from mecanum_control.serial_keeper import parse_four, READY, split_lines, ZEROS
 from mecanum_interfaces.msg import WheelSpeeds
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from sensor_msgs.msg import Imu, JointState
-import serial
 from std_msgs.msg import String
 
-ZEROS = [0.0, 0.0, 0.0, 0.0]
 BOARD_STATES = ('ARMED', 'DISARMED', 'TIMEOUT')
 
 # Must match the URDF exactly: robot_state_publisher silently ignores a name
@@ -74,29 +79,14 @@ BIAS_MAX = 400  # counts
 GYRO_VARIANCE = 1e-4  # (rad/s)^2
 ACCEL_VARIANCE = 1.44  # (m/s^2)^2
 
+KEEPER_GONE = 'serial_keeper has stopped, see its message above'
+
 
 class BridgeError(RuntimeError):
     """A failure that ends the bridge with one readable message."""
 
     # main() catches only this type. Anything else is a bug and keeps its
     # traceback.
-
-
-def parse_four(line, tag):
-    """Return the four numbers of a '<tag>,a,b,c,d' line, or None if malformed."""
-    parts = line.split(',')
-    # Five fields also rejects the gain acks A,K,<kp> and A,I,<ki>, so they
-    # are never counted as velocity acks.
-    if len(parts) != 5 or parts[0] != tag:
-        return None
-    try:
-        values = tuple(float(p) for p in parts[1:])
-    except ValueError:
-        return None
-    # float() accepts 'nan' and 'inf'; neither is ever a real speed.
-    if not all(math.isfinite(v) for v in values):
-        return None
-    return values
 
 
 def parse_status(line):
@@ -111,17 +101,6 @@ def fresh_goal(target, target_time, now, timeout):
     if target_time is None or now - target_time >= timeout:
         return list(ZEROS)
     return list(target)
-
-
-def ramp_toward(sent, goal, max_step, max_speed):
-    """Move each wheel from sent toward goal by at most max_step per call."""
-    out = []
-    for s, g in zip(sent, goal):
-        # The firmware drops a whole C line if any value exceeds 42 rad/s.
-        g = max(-max_speed, min(max_speed, g))
-        step = max(-max_step, min(max_step, g - s))
-        out.append(s + step)
-    return out
 
 
 def command_goal(armed, target, target_time, now, timeout):
@@ -204,11 +183,10 @@ class NucleoBridge(Node):
         self.declare_parameter('ack_timeout', 0.5)
         self.declare_parameter('max_accel', 20.0)
         self.declare_parameter('max_wheel_speed', 41.9)
-        # While the nodes discover each other after start-up, a DDS publish()
-        # can block this thread for about 320 ms (HB1, 9 Dec 2026: all 10
-        # stalls came 0.7 to 3.0 s after start-up). The firmware watchdog
-        # only runs while armed, so arming after that window keeps such a
-        # stall from tripping it.
+        # DDS discovery can block publish() for about 320 ms at start-up
+        # (HB1, 9 Dec 2026). The keeper now rides out such a stall; arming
+        # after it is kept as a second layer, and the gyro calibration needs
+        # the wheels off for this long anyway.
         self.declare_parameter('arm_delay', 5.0)
 
         port = self.get_parameter('port').value
@@ -218,8 +196,8 @@ class NucleoBridge(Node):
         self.period = self.get_parameter('heartbeat_period').value
         self.cmd_timeout = self.get_parameter('cmd_timeout').value
         self.ack_timeout = self.get_parameter('ack_timeout').value
-        self.max_step = self.get_parameter('max_accel').value * self.period
-        self.max_speed = self.get_parameter('max_wheel_speed').value
+        max_step = self.get_parameter('max_accel').value * self.period
+        max_speed = self.get_parameter('max_wheel_speed').value
         arm_delay = self.get_parameter('arm_delay').value
 
         # The state is published only on change, so late subscribers such as
@@ -228,16 +206,16 @@ class NucleoBridge(Node):
         self.status_pub = self.create_publisher(String, 'nucleo_status', latched)
         self.state = None
 
-        # SerialException is a subclass of OSError.
-        try:
-            self.ser = serial.Serial(port, baud, timeout=0)
-        except OSError as err:
-            raise BridgeError('cannot open %s: %s' % (port, err))
+        self.keeper = subprocess.Popen(
+            [sys.executable, '-m', 'mecanum_control.serial_keeper', port,
+             str(baud), str(self.period), str(max_step), str(max_speed)],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
+        # Reading must never wait: read_serial runs on the executor thread.
+        os.set_blocking(self.keeper.stdout.fileno(), False)
         self.rx_buf = b''
 
         self.target = list(ZEROS)
         self.target_time = None
-        self.sent = list(ZEROS)  # last value sent: the ramp's starting point
 
         try:
             self.handshake()
@@ -261,7 +239,7 @@ class NucleoBridge(Node):
         )
         # V, D and M lines arrive at 50 Hz each, so read far more often than that.
         self.read_timer = self.create_timer(0.01, self.read_serial)
-        self.send_timer = self.create_timer(self.period, self.send_heartbeat)
+        self.send_timer = self.create_timer(self.period, self.send_goal)
         # One-shot: arm_board cancels it on its first call.
         self.arm_timer = self.create_timer(arm_delay, self.arm_board)
 
@@ -271,23 +249,21 @@ class NucleoBridge(Node):
     # ----- serial helpers -------------------------------------------------
 
     def write_line(self, text):
-        """Send one line, turning a dead port into a BridgeError."""
+        """Send one line to the keeper; a dead keeper becomes a BridgeError."""
         try:
-            self.ser.write((text + '\n').encode('ascii'))
-        except OSError as err:
-            raise BridgeError('serial link lost (%s): is the USB cable connected?' % err)
+            self.keeper.stdin.write((text + '\n').encode('ascii'))
+        except OSError:
+            raise BridgeError(KEEPER_GONE)
 
     def read_lines(self):
         """Return complete lines received so far; keep any partial line."""
         try:
-            # in_waiting itself raises on a vanished device.
-            self.rx_buf += self.ser.read(self.ser.in_waiting or 1)
-        except OSError as err:
-            raise BridgeError('serial link lost (%s): is the USB cable connected?' % err)
-        lines = []
-        while b'\n' in self.rx_buf:
-            raw, self.rx_buf = self.rx_buf.split(b'\n', 1)
-            lines.append(raw.decode('ascii', 'replace').strip())
+            data = os.read(self.keeper.stdout.fileno(), 65536)
+        except BlockingIOError:
+            return []  # nothing new
+        if not data:  # end of file: the keeper has exited
+            raise BridgeError(KEEPER_GONE)
+        lines, self.rx_buf = split_lines(self.rx_buf + data)
         return lines
 
     def wait_for(self, expected, timeout=0.5):
@@ -296,14 +272,16 @@ class NucleoBridge(Node):
         while time.monotonic() < t_end:
             if expected in self.read_lines():
                 return True
+            time.sleep(0.005)
         return False
 
     # ----- start and stop ---------------------------------------------------
 
     def handshake(self):
         """Disarm, then set and confirm both gains. Arming comes later."""
-        time.sleep(0.2)  # port settle, as in the bench tools
-        self.ser.reset_input_buffer()
+        # Generous: during a launch the Pi is busy starting every other node.
+        if not self.wait_for(READY, timeout=10.0):
+            raise BridgeError('serial_keeper did not start')
 
         # Ends any partial line left in the firmware's buffer, which would
         # otherwise swallow the first E,0. The firmware ignores empty lines.
@@ -327,7 +305,7 @@ class NucleoBridge(Node):
         self.arm_timer.cancel()
         # Never wait for the reply here: blocking the executor is what tripped
         # the watchdog in HB1. S,ARMED arrives through read_serial, and
-        # send_heartbeat checks that it came.
+        # send_goal checks that it came.
         self.write_line('E,1')
         self.arm_sent_time = time.monotonic()
         if self.bias is None:
@@ -336,19 +314,21 @@ class NucleoBridge(Node):
                 'silent. Relaunch with the robot standing still.')
 
     def stop_board(self):
-        """Zero the wheels and disarm. Safe to call more than once."""
-        if not self.ser.is_open:
+        """Zero the wheels, disarm and end the keeper. Safe to call twice."""
+        if self.keeper.stdin.closed:
             return
         try:
             self.write_line('C,0,0,0,0')
             self.write_line('E,0')
-            time.sleep(0.05)  # let the bytes leave before the port closes
         except BridgeError:
-            # Link already gone: the firmware watchdog disarms the board
-            # 300 ms after the last command.
-            pass
-        finally:
-            self.ser.close()
+            pass  # the keeper disarms before it exits
+        self.keeper.stdin.close()  # the keeper takes this as "exit"
+        try:
+            self.keeper.wait(timeout=1.0)
+        except subprocess.TimeoutExpired:
+            # Without its heartbeat the firmware watchdog disarms in 300 ms.
+            self.keeper.kill()
+            self.keeper.wait()
 
     def set_state(self, state):
         """Publish the board state on /nucleo_status when it changes."""
@@ -360,13 +340,13 @@ class NucleoBridge(Node):
     # ----- ROS callbacks ----------------------------------------------------
 
     def on_cmd(self, msg):
-        """Store the newest wheel command; the heartbeat decides what is sent."""
+        """Store the newest wheel command; send_goal decides what is used."""
         self.target = [msg.front_left, msg.front_right,
                        msg.rear_left, msg.rear_right]
         self.target_time = time.monotonic()
 
-    def send_heartbeat(self):
-        """Send one ramped C line, and warn if the board has stopped answering."""
+    def send_goal(self):
+        """Give the keeper the wheel goal, and warn if the board stops answering."""
         now = time.monotonic()
         # No S,ARMED in time: a BridgeError raised in a callback ends spin(),
         # main() stops the board, and the whole launch shuts down.
@@ -376,8 +356,9 @@ class NucleoBridge(Node):
             raise BridgeError('no S,ARMED reply to E,1')
         goal = command_goal(self.state == 'ARMED', self.target, self.target_time,
                             now, self.cmd_timeout)
-        self.sent = ramp_toward(self.sent, goal, self.max_step, self.max_speed)
-        self.write_line('C,%.3f,%.3f,%.3f,%.3f' % tuple(self.sent))
+        # Sent even when nothing changed: it is also the keeper's proof that
+        # this process is alive.
+        self.write_line('C,%.3f,%.3f,%.3f,%.3f' % tuple(goal))
 
         # The firmware acks every valid C line, armed or not, so silence means
         # a garbled link, wrong firmware or a hung board. Warn once per spell.
@@ -481,8 +462,9 @@ class NucleoBridge(Node):
         elif state == 'ARMED':
             self.get_logger().info('nucleo_bridge armed')
         elif state == 'DISARMED' and self.state == 'ARMED':
-            # Only this node sends E,0, and only on exit.
-            self.get_logger().warning('board disarmed by another sender')
+            # Not sent from here while running: the keeper lost contact with
+            # this process for too long.
+            self.get_logger().warning('board disarmed by the keeper')
         self.set_state(state)
 
 
