@@ -1,0 +1,18 @@
+Connected /dev/cu.usbmodem1403 at 115200 8N1.
+Commands:  arm | disarm | z | q | four numbers (fl fr rl rr)
+Z z
+  [sent] C,0.00,0.00,0.00,0.00
+  [ACK] A,  +0.00,  +0.00,  +0.00,  +0.00
+arm
+  [sent] E,1
+  [STATUS] S,ARMED
+  [ACK] A,  +0.00,  +0.00,  +0.00,  +0.00
+arm
+  [sent] E,1
+  [STATUS] S,ARMED
+  [ACK] A,  +0.00,  +0.00,  +0.00,  +0.00
+dia sarm
+  [sent] E,0
+  [STATUS] S,DISARMED
+q
+

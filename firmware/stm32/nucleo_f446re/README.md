@@ -6,7 +6,7 @@ Everything that runs on the robot's STM32 Nucleo-F446RE, plus the host tools and
 
 | Folder | What it is |
 |---|---|
-| [`mecanum_drive/`](mecanum_drive/) | The robot firmware: 4-motor PWM, quadrature encoders, per-wheel PI velocity control at 50 Hz, USART2 serial protocol to the Raspberry Pi, disarm-at-boot safety layer and 300 ms command watchdog |
+| [`mecanum_drive/`](mecanum_drive/) | The robot firmware: 4-motor PWM, quadrature encoders, per-wheel PI velocity control at 50 Hz, USART2 serial protocol to the Raspberry Pi, disarm-at-boot safety layer, 300 ms command watchdog, and crash and hang protection |
 | [`tools/`](tools/) | Host-side Python scripts for talking to the firmware over USB serial: interactive console, telemetry monitor, step-response logger and plotter, USB-only protocol check |
 | [`bench/`](bench/) | Dated bench sessions with raw data, plots and write-ups |
 | [`nucleo_f446re_blink/`](nucleo_f446re_blink/) | First STM32CubeIDE project (Feb 2026): the CubeMX-generated Nucleo template, used to confirm the toolchain builds and flashes |
@@ -28,5 +28,6 @@ Each report is a full line-by-line audit of `mecanum_drive/` at one commit: cloc
 |---|---|
 | 2026-10-12 | [P-only velocity control sweep](bench/2026-10-12_p_control/) |
 | 2026-10-19 | [PI velocity control](bench/2026-10-19_pi_control/) |
+| 2026-12-23 | [Motor cut on a crash, reset on a hang](bench/2026-12-23_hang_protection/) |
 
 ROS 2-side bench sessions (Nucleo serial bridge, hardware launch) live in [`ros2_ws/bench/`](../../../ros2_ws/bench/).
